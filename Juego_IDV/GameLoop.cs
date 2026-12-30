@@ -6,6 +6,15 @@ public class GameLoop
     // Instancia del protagonista del videojuego
     private Player player = null!;
 
+    // Instancia de los personajes
+    private Character[] characters = new Character[1];
+
+    // Instancia de los objetos
+    private Object[] objects = new Object[4];
+
+    // Lista de proyectiles en el nivel
+    private List<Attack> proyectiles = new List<Attack>();
+
     // La instancia del nivel
     private Level level = null!;
 
@@ -114,7 +123,14 @@ public class GameLoop
         Raylib.SetTargetFPS(60);
 
         // Inicializar personaje en la partida
-        player = new Player(100.0f, Player.GroundY - Player.PlayerSize);
+        player = new Player(100.0f, Player.GroundY - 200, this);
+        characters[0] = player;
+
+        // Inicializar objetos
+        objects[0] = new Object(500.0f, Player.GroundY - player.GetSize() - 50, player, 0);
+        objects[1] = new Object(600.0f, Player.GroundY - player.GetSize() - 50, player, 1);
+        objects[2] = new Object(700.0f, Player.GroundY - player.GetSize() - 50, player, 2);
+        objects[3] = new Object(400.0f, Player.GroundY - player.GetSize() - 50, player, 3);
 
         // Inicializar el nivel
         level = new Level(WorldWidth, WorldHeight);
@@ -162,6 +178,18 @@ public class GameLoop
         // Actualiza al jugador utilizando las plataformas del nivel
         player.Update((float)fixedTimeStep, level.GetPlatforms());
 
+        // Actualiza la visibilidad de los objetos
+        foreach (Object objecto in objects)
+        {
+            objecto.Update((float)fixedTimeStep);
+        }
+
+        // Actualiza la posición de los proyectiles
+        foreach (Proyectile proyectil in proyectiles)
+        {
+            proyectil.Update((float)fixedTimeStep, characters);
+        }
+
         // Comprueba si el jugador ha alcanzado la puerta
         if (level.CheckExit(player))
         {
@@ -180,8 +208,8 @@ public class GameLoop
         float halfVisibleHeight = ScreenHeight / (2.0f * camera.Zoom);
 
         // Obtiene el centro del jugador
-        float playerCenterX = player.GetX() + Player.PlayerSize / 2.0f;
-        float playerCenterY = player.GetY() + Player.PlayerSize / 2.0f;
+        float playerCenterX = player.GetX() + player.GetSize() / 2.0f;
+        float playerCenterY = player.GetY() + player.GetSize() / 2.0f;
 
         // Limita el objetivo de la cámara a los bordes del mundo
         float targetX = Math.Clamp(playerCenterX, halfVisibleWidth, WorldWidth - halfVisibleWidth);
@@ -208,6 +236,18 @@ public class GameLoop
 
         // Delega el dibujo del protagonista en player
         player.Render();
+
+        foreach (Object objecto in objects) {
+            if (objecto.visible)
+            {
+                objecto.Render();
+            }
+        }
+
+        foreach (Proyectile proyectil in proyectiles)
+        {
+            proyectil.Render();
+        }
 
         // Se dejan de dibujar elementos
         Raylib.EndMode2D();
@@ -298,12 +338,22 @@ public class GameLoop
     private void RestartLevel()
     {
         // Crea nuevamente al jugador en su posición inicial
-        player = new Player(100.0f, Player.GroundY - Player.PlayerSize);
+        player = new Player(100.0f, Player.GroundY - player.GetSize(), this);
 
         // Reestablece el estado de la partida
         levelCompleted = false;
 
         // Actualiza la cámara para mostrar la posición inicial
         UpdateCamera();
+    }
+
+    public void addAttack(Attack proyectil)
+    {
+        proyectiles.Add(proyectil);
+    }
+
+    public void removeAttack(Attack proyectil)
+    {
+        proyectiles.Remove(proyectil);
     }
 }

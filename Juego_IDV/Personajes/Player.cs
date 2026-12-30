@@ -1,27 +1,10 @@
 using Raylib_cs;
 
-public class Player
+public class Player: Character
 {
-    // Posición horizontal del jugador
-    private float playerX;
-
-    // Posición vertical del jugador
-    private float playerY;
-
-    // Velocidad de desplazamiento del jugador (píxeles por segundo)
-    private const float MoveSpeed = 200.0f;
 
     // Dirección horizontal del jugador: -1 (izquierda), 0 (quieto), 1 (derecha)
     private int moveDirection;
-
-    // Tamaño del personaje
-    public const int PlayerSize = 50;
-
-    // Velocidad vertical (píxeles por segundo)
-    private float verticalVelocity;
-
-    // Aceleración de la gravedad (píxeles por segundo al cuadrado)
-    private const float Gravity = 900.0f;
 
     // Impulso inicial del salto (píxeles por segundo)
     private const float JumpSpeed = -650.0f;
@@ -35,17 +18,24 @@ public class Player
     // Almacena una solicitud de salto
     private bool jumpRequested;
 
+    // Almacena el arma del jugador
+    private int arm; // 0 nada, 1 espada, 2 boomerang, 3 pistola
+
+    // Referencia al GameLoop
+    GameLoop gameLoop;
+
     // Constructor -> Inicializa el personaje
-    public Player(float x, float y)
+    public Player(float x, float y, GameLoop bucle): base(x,y,200.0f, 0.0f, 50, true, 50)
     {
-        playerX = x;
-        playerY = y;
+
+        gameLoop = bucle;
 
         moveDirection = 0;
-        verticalVelocity = 0.0f;
 
-        isGrounded = playerY + PlayerSize >= GroundY;
+        isGrounded = posY + characterSize >= GroundY;
         jumpRequested = false;
+
+        arm = 0;
     }
 
     // ReadInput() -> Lee las entradas del personaje
@@ -71,21 +61,44 @@ public class Player
         {
             jumpRequested = true;
         }
+
+        if (Raylib.IsKeyPressed(KeyboardKey.Enter)){
+            ataque();
+        }
+    }
+
+    protected void ataque()
+    {
+        switch (arm)
+        {
+            case 1:
+                break;
+            case 2:
+                break;
+            case 3:
+                float speed = 0;
+                if (moveDirection == -1) speed = -500;
+                else speed = 500;
+                Proyectile proyectile = new Proyectile(posX, posY, speed, 0, 10);
+                gameLoop.addAttack(proyectile);
+                break;
+        }
     }
 
     // Update() -> Actualiza el movimiento del personaje
     public void Update(float fixedTimeStep, List<Platform> platforms)
     {
+        base.Update();
         // Movimiento horizontal
-        playerX += moveDirection * MoveSpeed * fixedTimeStep;
+        posX += moveDirection * horizontalSpeed * fixedTimeStep;
         
         // Movimiento horizontal de acuerdo a los límites horizontales del escenario
-        playerX = Math.Clamp(playerX, 0.0f, GameLoop.WorldWidth - PlayerSize);
+        posX = Math.Clamp(posX, 0.0f, GameLoop.WorldWidth - characterSize);
 
         // Inicia el salto únicamente desde el suelo
         if (jumpRequested && isGrounded)
         {
-            verticalVelocity = JumpSpeed;
+            verticalSpeed = JumpSpeed;
             isGrounded = false;
         }
 
@@ -93,36 +106,36 @@ public class Player
         jumpRequested = false;
 
         // Aplica la gravedad
-        verticalVelocity += Gravity * fixedTimeStep;
+        verticalSpeed += gravity * fixedTimeStep;
 
         // Guarda la posición vertical anterior para detectar aterrizajes
-        float previousY = playerY;
+        float previousY = posY;
 
         // Actualiza la posición vertical
-        playerY += verticalVelocity * fixedTimeStep;
+        posY += verticalSpeed * fixedTimeStep;
 
         // Comprueba si el jugador aterriza sobre alguna plataforma
-        if (verticalVelocity >= 0.0f)
+        if (verticalSpeed >= 0.0f)
         {
             foreach (Platform platform in platforms)
             {
                 // Comprueba si el jugador coincide horizontalmente con la plataforma
                 bool horizontalCollision =
-                    playerX + PlayerSize > platform.GetX() &&
-                    playerX < platform.GetX() + platform.GetWidth();
+                    posX + characterSize > platform.GetX() &&
+                    posX < platform.GetX() + platform.GetWidth();
 
                 // Comprueba si los pies cruzan la superficie desde arriba
                 bool verticalCollision =
-                    previousY + PlayerSize <= platform.GetY() &&
-                    playerY + PlayerSize >= platform.GetY();
+                    previousY + characterSize <= platform.GetY() &&
+                    posY + characterSize >= platform.GetY();
 
                 if (horizontalCollision && verticalCollision)
                 {
                     // Coloca al jugador encima de la plataforma
-                    playerY = platform.GetY() - PlayerSize;
+                    posY = platform.GetY() - characterSize;
 
                     // Detiene la caída y permite volver a saltar
-                    verticalVelocity = 0.0f;
+                    verticalSpeed = 0.0f;
                     isGrounded = true;
 
                     break;
@@ -131,11 +144,11 @@ public class Player
         }
 
         // Detecta la colisión con el suelo al caer
-        if (verticalVelocity >= 0.0f &&
-            playerY + PlayerSize >= GroundY)
+        if (verticalSpeed >= 0.0f &&
+            posY + characterSize >= GroundY)
         {
-            playerY = GroundY - PlayerSize;
-            verticalVelocity = 0.0f;
+            posY = GroundY - characterSize;
+            verticalSpeed = 0.0f;
             isGrounded = true;
         }        
     }
@@ -145,21 +158,17 @@ public class Player
     {
         // Dibuja al personaje como un cuadrado azul
         Raylib.DrawRectangle(
-            (int)playerX,
-            (int)playerY,
-            PlayerSize,
-            PlayerSize,
+            (int)posX,
+            (int)posY,
+            characterSize,
+            characterSize,
             Color.Blue
         );
     }
 
-    public float GetX()
+    public void obteinArm(int arma)
     {
-        return playerX;
-    }
-
-    public float GetY()
-    {
-        return playerY;
+        if (arma != 0) arm = arma;
+        else life += 25;
     }
 }

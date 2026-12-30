@@ -3,7 +3,10 @@ using Raylib_cs;
 public class Level
 {
     // Colección de plataformas
-    private List<Platform> platforms = null!;
+    private List<Platform> platforms = new List<Platform>();
+
+    // Colección de tiles
+    private List<Tile> tiles = new List<Tile>();
 
     // Instancia de puerta de salida
     private ExitDoor exitDoor = null!; 
@@ -19,7 +22,6 @@ public class Level
 
     public Level(int screenWidth, int screenHeight)
     {
-        platforms = new List<Platform>();
         exitDoor = new ExitDoor(240, 260, 60, 90);
 
         // Elaborar lista de plataformas
@@ -66,6 +68,12 @@ public class Level
         foreach (Platform platform in platforms)
         {
             platform.Render();
+        }
+
+        // Dibuja los tiles
+        foreach (Tile tile in tiles)
+        {
+            tile.Render();
         }
 
         // Dibuja puerta de salida
