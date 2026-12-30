@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Juego_IDV")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+de2dbc5355bd21619edf14e1ac77c1e558c39998")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ccd3e8d0bb58bacbb0e873edc7e3bc42a89c5f67")]
 [assembly: System.Reflection.AssemblyProductAttribute("Juego_IDV")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Juego_IDV")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

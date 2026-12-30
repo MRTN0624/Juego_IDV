@@ -4,9 +4,8 @@
     "\\bin",
     "\\bin\\Debug",
     "\\bin\\Debug\\net10.0",
-    "\\bin\\Release",
-    "\\obj\\Debug\\net10.0"
+    "\\bin\\Release"
   ],
-  "SelectedNode": "\\GameLoop.cs",
+  "SelectedNode": "\\bin",
   "PreviewInSolutionExplorer": false
 }
