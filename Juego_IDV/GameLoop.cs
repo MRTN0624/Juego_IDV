@@ -3,6 +3,9 @@ using System.Numerics;
 
 public class GameLoop
 {
+    // Contexto del patrón State para gestionar las escenas
+    private ContextoEscena contextoEscena = new ContextoEscena();
+
     // Instancia del protagonista del videojuego
     private Player player = null!;
 
@@ -10,7 +13,7 @@ public class GameLoop
     private Level level = null!;
 
     // La cámara
-    private Camera2D camera; 
+    private Camera2D camera;
 
     // Superficie de dibujo que conserva la proporción vertical del juego
     private RenderTexture2D gameTexture;
@@ -25,7 +28,7 @@ public class GameLoop
     private const int ScreenWidth = 1080;
 
     // Alto de pantalla
-    private const int ScreenHeight = 1920;    
+    private const int ScreenHeight = 1920;
 
     // Límites del mundo
     public const int WorldWidth = 1080;
@@ -74,7 +77,7 @@ public class GameLoop
                 Raylib.ToggleFullscreen();
             }
 
-            // Lee las entradas del jugador
+            // Lee las entradas
             ReadInput();
 
             // Mientras haya tiempo suficiente para un paso fijo de simulación
@@ -104,7 +107,7 @@ public class GameLoop
         // Permite cambiar el tamaño de la ventana
         Raylib.SetConfigFlags(ConfigFlags.ResizableWindow);
 
-        // Crea la ventana con una resolución de 1080x1920
+        // Crea la ventana con una resolución de 540x960
         Raylib.InitWindow(ScreenWidth / 2, ScreenHeight / 2, "Juego IDV");
 
         // Crea la superficie de dibujo con la resolución interna del juego
@@ -125,51 +128,23 @@ public class GameLoop
         camera.Offset = new Vector2(ScreenWidth / 2.0f, ScreenHeight / 2.0f);
 
         camera.Rotation = 0.0f;
-        
+
         camera.Zoom = 1.1f;
 
         // Sitúa la cámara correctamente antes del primer fotograma
         UpdateCamera();
     }
 
-    // ReadInput() -> Lee las entradas del teclado
+    // Delega la lectura de entradas en el contexto
     private void ReadInput()
     {
-        // Permite reiniciar el nivel cuando se ha completado
-        if (levelCompleted)
-        {
-            if (Raylib.IsKeyPressed(KeyboardKey.R))
-            {
-                RestartLevel();
-            }
-
-            return;
-        }
-
-        // Delega la lectura de controles en player
-        player.ReadInput();
+        contextoEscena.ReadInput();
     }
 
-    // FixedUpdate() -> Actualiza la simulación con un tiempo fijo
+    // Delega la actualización de la simulación en el contexto
     private void FixedUpdate(double fixedTimeStep)
     {
-        // Detiene la simulación cuando se completa el nivel
-        if (levelCompleted)
-        {
-            return;
-        }
-
-        // Actualiza al jugador utilizando las plataformas del nivel
-        player.Update((float)fixedTimeStep, level.GetPlatforms());
-
-        // Comprueba si el jugador ha alcanzado la puerta
-        if (level.CheckExit(player))
-        {
-            levelCompleted = true;
-        }
-
-        // Actualizar objetivo de la cámara
-        UpdateCamera();
+        contextoEscena.FixedUpdate(fixedTimeStep);
     }
 
     // UpdateCamera() -> Sigue al jugador sin mostrar zonas fuera del nivel
@@ -191,7 +166,7 @@ public class GameLoop
         camera.Target = new Vector2(targetX, targetY);
     }
 
-    // Render() -> Dibuja los elementos del videojuego
+    // Dibuja la escena actual del videojuego
     private void Render()
     {
         // Dibuja primero el juego a su resolución vertical original
@@ -200,17 +175,8 @@ public class GameLoop
         // Limpia la pantalla utilizando un fondo negro
         Raylib.ClearBackground(Color.Black);
 
-        // Se dibujan elementos
-        Raylib.BeginMode2D(camera);         
-
-        // Se dibujan las plataformas del nivel
-        level.Render();
-
-        // Delega el dibujo del protagonista en player
-        player.Render();
-
-        // Se dejan de dibujar elementos
-        Raylib.EndMode2D();
+        // Delega el dibujado en el contexto de escenas
+        contextoEscena.Render();
 
         // Muestra los FPS actuales en pantalla
         Raylib.DrawText(
@@ -220,47 +186,6 @@ public class GameLoop
             20,
             Color.White
         );
-
-        // Muestra el mensaje de victoria cuando se completa el nivel
-        if (levelCompleted)
-        {
-            string victoryText = "¡Nivel completado!";
-            string restartText = "Pulsa R para reiniciar el nivel";
-
-            int victoryFontSize = 50;
-            int restartFontSize = 30;
-
-            // Calcula la posición horizontal para centrar los textos
-            int victoryX = (ScreenWidth - Raylib.MeasureText(victoryText, victoryFontSize)) / 2;
-            int restartX = (ScreenWidth - Raylib.MeasureText(restartText, restartFontSize)) / 2;
-
-            // Dibuja un fondo oscuro semitransparente
-            Raylib.DrawRectangle(
-                0,
-                0,
-                ScreenWidth,
-                ScreenHeight,
-                new Color(0, 0, 0, 180)
-            );
-
-            // Dibuja el mensaje de victoria
-            Raylib.DrawText(
-                victoryText,
-                victoryX,
-                ScreenHeight / 2 - 60,
-                victoryFontSize,
-                Color.Yellow
-            );
-
-            // Dibuja las instrucciones para reiniciar
-            Raylib.DrawText(
-                restartText,
-                restartX,
-                ScreenHeight / 2 + 20,
-                restartFontSize,
-                Color.White
-            );
-        }
 
         // Termina el dibujo en la superficie vertical del juego
         Raylib.EndTextureMode();
