@@ -1,0 +1,74 @@
+﻿using Raylib_cs;
+using System;
+using System.Collections.Generic;
+using System.Numerics;
+using System.Text;
+
+
+public class Boomerang: Attack
+{
+    private float initialPos;
+
+    private float maxPos;
+
+    private bool changed;
+
+    private bool direction;
+    // Constructor -> Inicializa el boomerang
+    public Boomerang(float x, float y, float sX, float sY, int direccion) : base(x, y, sX, sY)
+    {
+        attackSize = 20;
+        color = Color.Red;
+        initialPos = x;
+        if (direccion == 0 || direccion == 1)
+        {
+            maxPos = x + 200;
+            direction = true;
+        }
+        else
+        {
+            maxPos = x - 200;
+            direction = false;
+        }
+        changed = false;
+    }
+
+    public override void Update(float fixedTimeStep, Character[] personajes)
+    {
+        if (direction)
+        {
+            if (posX >= maxPos && !changed)
+            {
+                speedX = -speedX;
+                changed = true;
+            }
+            else if (posX <= personajes[0].GetX() + personajes[0].GetSize() + 20 && changed)
+            {
+                active = false;
+            }
+        }
+        else
+        {
+            if (posX <= maxPos && !changed)
+            {
+                speedX = -speedX;
+                changed = true;
+            }
+            else if (posX >= personajes[0].GetX() - personajes[0].GetSize() && changed)
+            {
+                active = false;
+            }
+        }
+
+        posX += speedX * fixedTimeStep;
+        posY += speedY * fixedTimeStep;
+        foreach (Character c in personajes)
+        {
+            if (collisionWithCharacter(c))
+            {
+                c.lossLife(10);
+            }
+
+        }
+    }
+}

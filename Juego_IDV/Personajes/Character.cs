@@ -29,6 +29,9 @@ public class Character
     // Estado de vivo
     protected bool alive;
 
+    // Aliado o enemigo
+    protected bool ally;
+
     public Character(float x, float y, float speedX, float speedY, int size, bool gravityAffects, int vida)
     {
         posX = x;
@@ -40,6 +43,7 @@ public class Character
         else gravity = 0.0f;
         life = vida;
         alive = true;
+        ally = false;
     }
 
     protected void Update()
@@ -60,9 +64,24 @@ public class Character
         return posY;
     }
 
+    public float GetSpeedX()
+    {
+        return horizontalSpeed;
+    }
+
+    public float GetSpeedY()
+    {
+        return verticalSpeed;
+    }
+
     public int GetSize()
     {
         return characterSize;
+    }
+
+    public bool GetAlly()
+    {
+        return ally;
     }
 
     public void lossLife(int danho)

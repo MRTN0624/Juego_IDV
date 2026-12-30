@@ -13,7 +13,7 @@ public class GameLoop
     private Object[] objects = new Object[4];
 
     // Lista de proyectiles en el nivel
-    private List<Attack> proyectiles = new List<Attack>();
+    private List<Attack> ataques = new List<Attack>();
 
     // La instancia del nivel
     private Level level = null!;
@@ -179,15 +179,15 @@ public class GameLoop
         player.Update((float)fixedTimeStep, level.GetPlatforms());
 
         // Actualiza la visibilidad de los objetos
-        foreach (Object objecto in objects)
+        foreach (Object objeto in objects)
         {
-            objecto.Update((float)fixedTimeStep);
+            if (objeto.GetVisible()) objeto.Update((float)fixedTimeStep);
         }
 
         // Actualiza la posición de los proyectiles
-        foreach (Proyectile proyectil in proyectiles)
+        foreach (Attack proyectil in ataques)
         {
-            proyectil.Update((float)fixedTimeStep, characters);
+            if (proyectil.GetActive()) proyectil.Update((float)fixedTimeStep, characters);
         }
 
         // Comprueba si el jugador ha alcanzado la puerta
@@ -238,15 +238,13 @@ public class GameLoop
         player.Render();
 
         foreach (Object objecto in objects) {
-            if (objecto.visible)
-            {
-                objecto.Render();
-            }
+
+            if (objecto.GetVisible()) objecto.Render();
         }
 
-        foreach (Proyectile proyectil in proyectiles)
+        foreach (Attack proyectil in ataques)
         {
-            proyectil.Render();
+            if (proyectil.GetActive()) proyectil.Render();
         }
 
         // Se dejan de dibujar elementos
@@ -349,11 +347,11 @@ public class GameLoop
 
     public void addAttack(Attack proyectil)
     {
-        proyectiles.Add(proyectil);
+        ataques.Add(proyectil);
     }
 
     public void removeAttack(Attack proyectil)
     {
-        proyectiles.Remove(proyectil);
+        ataques.Remove(proyectil);
     }
 }

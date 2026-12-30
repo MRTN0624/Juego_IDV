@@ -7,12 +7,13 @@ using System.Text;
 public class Proyectile: Attack
 {
     // Constructor -> Inicializa el proyectil
-    public Proyectile(float x, float y, float sX, float sY, int size): base(x, y, sX, sY, size)
+    public Proyectile(float x, float y, float sX, float sY): base(x, y, sX, sY)
     {
-
+        attackSize = 10;
+        color = Color.White;
     }
 
-    public void Update(float fixedTimeStep, Character[] personajes)
+    public override void Update(float fixedTimeStep, Character[] personajes)
     {
         posX += speedX * fixedTimeStep;
         posY += speedY * fixedTimeStep;
@@ -21,21 +22,29 @@ public class Proyectile: Attack
             if (collisionWithCharacter(c))
             {
                 c.lossLife(10);
+                active = false;
             }
                 
         }
     }
-    // Render() -> Dibuja al jugador
-    public void Render()
+
+    public override bool collisionWithCharacter(Character character)
     {
-        Raylib.DrawRectangle(
-            (int)posX,
-            (int)posY,
-            attackSize,
-            attackSize,
-            Color.White
-            );
+        if (character.GetAlly() == false)
+        {
+            bool horizontalCollision =
+                character.GetX() + character.GetSize() > posX &&
+                character.GetX() < posX + attackSize;
+
+            bool verticalCollision =
+                character.GetY() + character.GetSize() > posX &&
+                character.GetY() < posY + attackSize;
+
+            return horizontalCollision && verticalCollision;
+        }
+        else return false;
     }
+
     public bool collisionTile(Tile tile)
     {
         bool horizontalCollision =
@@ -49,16 +58,4 @@ public class Proyectile: Attack
         return horizontalCollision && verticalCollision;
     }
 
-    public bool collisionWithCharacter(Character character)
-    {
-        bool horizontalCollision =
-            character.GetX() + character.GetSize() > posX &&
-            character.GetX() < posX + attackSize;
-
-        bool verticalCollision =
-            character.GetY() + character.GetSize() > posX &&
-            character.GetY() < posY + attackSize;
-
-        return horizontalCollision && verticalCollision;
-    }
 }

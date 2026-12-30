@@ -36,6 +36,8 @@ public class Player: Character
         jumpRequested = false;
 
         arm = 0;
+
+        ally = true;
     }
 
     // ReadInput() -> Lee las entradas del personaje
@@ -69,19 +71,56 @@ public class Player: Character
 
     protected void ataque()
     {
+        float speed = 0;
+        float pos = posX;
         switch (arm)
         {
             case 1:
+                if (isGrounded)
+                {
+                    if (moveDirection == -1)
+                    {
+                        speed = -1;
+                        pos -= characterSize;
+                    }
+                    else
+                    {
+                        speed = 1;
+                        pos += characterSize;
+                    }
+                    Attack espadazo = new Sword(pos, posY, speed, 0);
+                    gameLoop.addAttack(espadazo);
+                }
                 break;
             case 2:
-                break;
-            case 3:
-                float speed = 0;
-                if (moveDirection == -1) speed = -500;
-                else speed = 500;
-                Proyectile proyectile = new Proyectile(posX, posY, speed, 0, 10);
-                gameLoop.addAttack(proyectile);
-                break;
+            if (moveDirection == -1)
+            {
+                speed = -500;
+                pos -= characterSize - 30;
+            }
+            else
+            {
+                speed = 500;
+                pos += characterSize;
+            }
+            Boomerang boomerang = new Boomerang(pos, posY, speed, 0, moveDirection);
+            gameLoop.addAttack(boomerang);
+            break;
+        case 3:
+            if (moveDirection == -1)
+            {
+                speed = -500;
+                pos -= characterSize - 30;
+            }
+            else
+            {
+                speed = 500;
+                pos += characterSize;
+            }
+
+            Proyectile proyectile = new Proyectile(pos, posY, speed, 0);
+            gameLoop.addAttack(proyectile);
+            break;
         }
     }
 
@@ -89,11 +128,15 @@ public class Player: Character
     public void Update(float fixedTimeStep, List<Platform> platforms)
     {
         base.Update();
+
+        if (moveDirection == 1 || moveDirection == -1) horizontalSpeed = 200;
         // Movimiento horizontal
         posX += moveDirection * horizontalSpeed * fixedTimeStep;
         
         // Movimiento horizontal de acuerdo a los límites horizontales del escenario
         posX = Math.Clamp(posX, 0.0f, GameLoop.WorldWidth - characterSize);
+
+        if (moveDirection == 0) horizontalSpeed = 0;
 
         // Inicia el salto únicamente desde el suelo
         if (jumpRequested && isGrounded)
@@ -169,6 +212,15 @@ public class Player: Character
     public void obteinArm(int arma)
     {
         if (arma != 0) arm = arma;
-        else life += 25;
+        else
+        {
+            life += 25;
+            if (life > 50) life = 50;
+        }
+    }
+
+    public int GetDirection()
+    {
+        return moveDirection;
     }
 }

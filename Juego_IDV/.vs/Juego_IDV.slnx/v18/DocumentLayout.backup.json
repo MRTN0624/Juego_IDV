@@ -3,48 +3,56 @@
   "WorkspaceRootPath": "C:\\Users\\adrie\\Desktop\\Juego_IDV\\Juego_IDV\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{B6376880-FA0C-F604-E835-76627AF9A63A}|Juego_IDV.csproj|c:\\users\\adrie\\desktop\\juego_idv\\juego_idv\\gameloop.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B6376880-FA0C-F604-E835-76627AF9A63A}|Juego_IDV.csproj|solutionrelative:gameloop.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B6376880-FA0C-F604-E835-76627AF9A63A}|Juego_IDV.csproj|c:\\users\\adrie\\desktop\\juego_idv\\juego_idv\\personajes\\player.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6376880-FA0C-F604-E835-76627AF9A63A}|Juego_IDV.csproj|solutionrelative:personajes\\player.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B6376880-FA0C-F604-E835-76627AF9A63A}|Juego_IDV.csproj|c:\\users\\adrie\\desktop\\juego_idv\\juego_idv\\personajes\\character.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B6376880-FA0C-F604-E835-76627AF9A63A}|Juego_IDV.csproj|solutionrelative:personajes\\character.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B6376880-FA0C-F604-E835-76627AF9A63A}|Juego_IDV.csproj|c:\\users\\adrie\\desktop\\juego_idv\\juego_idv\\personajes\\player.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B6376880-FA0C-F604-E835-76627AF9A63A}|Juego_IDV.csproj|solutionrelative:personajes\\player.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B6376880-FA0C-F604-E835-76627AF9A63A}|Juego_IDV.csproj|c:\\users\\adrie\\desktop\\juego_idv\\juego_idv\\ataques\\sword.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6376880-FA0C-F604-E835-76627AF9A63A}|Juego_IDV.csproj|solutionrelative:ataques\\sword.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B6376880-FA0C-F604-E835-76627AF9A63A}|Juego_IDV.csproj|c:\\users\\adrie\\desktop\\juego_idv\\juego_idv\\exitdoor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B6376880-FA0C-F604-E835-76627AF9A63A}|Juego_IDV.csproj|solutionrelative:exitdoor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B6376880-FA0C-F604-E835-76627AF9A63A}|Juego_IDV.csproj|c:\\users\\adrie\\desktop\\juego_idv\\juego_idv\\ataques\\attack.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B6376880-FA0C-F604-E835-76627AF9A63A}|Juego_IDV.csproj|solutionrelative:ataques\\attack.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B6376880-FA0C-F604-E835-76627AF9A63A}|Juego_IDV.csproj|c:\\users\\adrie\\desktop\\juego_idv\\juego_idv\\ataques\\boomerang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6376880-FA0C-F604-E835-76627AF9A63A}|Juego_IDV.csproj|solutionrelative:ataques\\boomerang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B6376880-FA0C-F604-E835-76627AF9A63A}|Juego_IDV.csproj|c:\\users\\adrie\\desktop\\juego_idv\\juego_idv\\ataques\\proyectile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B6376880-FA0C-F604-E835-76627AF9A63A}|Juego_IDV.csproj|solutionrelative:ataques\\proyectile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B6376880-FA0C-F604-E835-76627AF9A63A}|Juego_IDV.csproj|c:\\users\\adrie\\desktop\\juego_idv\\juego_idv\\level.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B6376880-FA0C-F604-E835-76627AF9A63A}|Juego_IDV.csproj|solutionrelative:level.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B6376880-FA0C-F604-E835-76627AF9A63A}|Juego_IDV.csproj|c:\\users\\adrie\\desktop\\juego_idv\\juego_idv\\object.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B6376880-FA0C-F604-E835-76627AF9A63A}|Juego_IDV.csproj|solutionrelative:object.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B6376880-FA0C-F604-E835-76627AF9A63A}|Juego_IDV.csproj|c:\\users\\adrie\\desktop\\juego_idv\\juego_idv\\tile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B6376880-FA0C-F604-E835-76627AF9A63A}|Juego_IDV.csproj|solutionrelative:tile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B6376880-FA0C-F604-E835-76627AF9A63A}|Juego_IDV.csproj|c:\\users\\adrie\\desktop\\juego_idv\\juego_idv\\ataques\\attack.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6376880-FA0C-F604-E835-76627AF9A63A}|Juego_IDV.csproj|solutionrelative:ataques\\attack.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B6376880-FA0C-F604-E835-76627AF9A63A}|Juego_IDV.csproj|c:\\users\\adrie\\desktop\\juego_idv\\juego_idv\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B6376880-FA0C-F604-E835-76627AF9A63A}|Juego_IDV.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{B6376880-FA0C-F604-E835-76627AF9A63A}|Juego_IDV.csproj|c:\\users\\adrie\\desktop\\juego_idv\\juego_idv\\object.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6376880-FA0C-F604-E835-76627AF9A63A}|Juego_IDV.csproj|solutionrelative:object.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6376880-FA0C-F604-E835-76627AF9A63A}|Juego_IDV.csproj|c:\\users\\adrie\\desktop\\juego_idv\\juego_idv\\gameloop.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6376880-FA0C-F604-E835-76627AF9A63A}|Juego_IDV.csproj|solutionrelative:gameloop.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6376880-FA0C-F604-E835-76627AF9A63A}|Juego_IDV.csproj|c:\\users\\adrie\\desktop\\juego_idv\\juego_idv\\level.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6376880-FA0C-F604-E835-76627AF9A63A}|Juego_IDV.csproj|solutionrelative:level.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{B6376880-FA0C-F604-E835-76627AF9A63A}|Juego_IDV.csproj|c:\\users\\adrie\\desktop\\juego_idv\\juego_idv\\platform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B6376880-FA0C-F604-E835-76627AF9A63A}|Juego_IDV.csproj|solutionrelative:platform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6376880-FA0C-F604-E835-76627AF9A63A}|Juego_IDV.csproj|c:\\users\\adrie\\desktop\\juego_idv\\juego_idv\\exitdoor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6376880-FA0C-F604-E835-76627AF9A63A}|Juego_IDV.csproj|solutionrelative:exitdoor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6376880-FA0C-F604-E835-76627AF9A63A}|Juego_IDV.csproj|c:\\users\\adrie\\desktop\\juego_idv\\juego_idv\\tile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6376880-FA0C-F604-E835-76627AF9A63A}|Juego_IDV.csproj|solutionrelative:tile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B6376880-FA0C-F604-E835-76627AF9A63A}|Juego_IDV.csproj|c:\\users\\adrie\\desktop\\juego_idv\\juego_idv\\juego_idv.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
@@ -58,17 +66,45 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 9,
+          "SelectedChildIndex": 10,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 2,
+              "Title": "Sword.cs",
+              "DocumentMoniker": "C:\\Users\\adrie\\Desktop\\Juego_IDV\\Juego_IDV\\Ataques\\Sword.cs",
+              "RelativeDocumentMoniker": "Ataques\\Sword.cs",
+              "ToolTip": "C:\\Users\\adrie\\Desktop\\Juego_IDV\\Juego_IDV\\Ataques\\Sword.cs",
+              "RelativeToolTip": "Ataques\\Sword.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAB4AAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-30T19:40:06.121Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Boomerang.cs",
+              "DocumentMoniker": "C:\\Users\\adrie\\Desktop\\Juego_IDV\\Juego_IDV\\Ataques\\Boomerang.cs",
+              "RelativeDocumentMoniker": "Ataques\\Boomerang.cs",
+              "ToolTip": "C:\\Users\\adrie\\Desktop\\Juego_IDV\\Juego_IDV\\Ataques\\Boomerang.cs",
+              "RelativeToolTip": "Ataques\\Boomerang.cs",
+              "ViewState": "AgIAACIAAAAAAAAAAAAcwCwAAABQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-30T18:34:46.28Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\adrie\\Desktop\\Juego_IDV\\Juego_IDV\\Program.cs",
               "RelativeDocumentMoniker": "Program.cs",
               "ToolTip": "C:\\Users\\adrie\\Desktop\\Juego_IDV\\Juego_IDV\\Program.cs",
               "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAEAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-30T17:24:29.384Z",
               "EditorCaption": "",
@@ -96,7 +132,7 @@
               "RelativeDocumentMoniker": "Personajes\\Character.cs",
               "ToolTip": "C:\\Users\\adrie\\Desktop\\Juego_IDV\\Juego_IDV\\Personajes\\Character.cs",
               "RelativeToolTip": "Personajes\\Character.cs",
-              "ViewState": "AgIAACYAAAAAAAAAAAAAwEYAAAAgAAAAAAAAAA==",
+              "ViewState": "AgIAAEUAAAAAAAAAAAAiwCYAAAAgAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-30T17:01:36.666Z",
               "EditorCaption": "",
@@ -104,7 +140,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 12,
               "Title": "Tile.cs",
               "DocumentMoniker": "C:\\Users\\adrie\\Desktop\\Juego_IDV\\Juego_IDV\\Tile.cs",
               "RelativeDocumentMoniker": "Tile.cs",
@@ -113,12 +149,11 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-30T16:52:59.677Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 13,
               "Title": "Juego_IDV",
               "DocumentMoniker": "C:\\Users\\adrie\\Desktop\\Juego_IDV\\Juego_IDV\\Juego_IDV.csproj",
               "RelativeDocumentMoniker": "Juego_IDV.csproj",
@@ -127,18 +162,17 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAgAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
               "WhenOpened": "2026-12-30T16:31:51.598Z",
-              "EditorCaption": "",
               "OwnerCaption": "Juego_IDV"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "Attack.cs",
               "DocumentMoniker": "C:\\Users\\adrie\\Desktop\\Juego_IDV\\Juego_IDV\\Ataques\\Attack.cs",
               "RelativeDocumentMoniker": "Ataques\\Attack.cs",
               "ToolTip": "C:\\Users\\adrie\\Desktop\\Juego_IDV\\Juego_IDV\\Ataques\\Attack.cs",
               "RelativeToolTip": "Ataques\\Attack.cs",
-              "ViewState": "AgIAAAUAAAAAAAAAAAAQwBsAAAATAAAAAAAAAA==",
+              "ViewState": "AgIAACUAAAAAAAAAAAAkwDIAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-30T16:32:06.288Z",
               "EditorCaption": "",
@@ -146,7 +180,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 11,
               "Title": "ExitDoor.cs",
               "DocumentMoniker": "C:\\Users\\adrie\\Desktop\\Juego_IDV\\Juego_IDV\\ExitDoor.cs",
               "RelativeDocumentMoniker": "ExitDoor.cs",
@@ -160,13 +194,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 4,
               "Title": "Proyectile.cs",
               "DocumentMoniker": "C:\\Users\\adrie\\Desktop\\Juego_IDV\\Juego_IDV\\Ataques\\Proyectile.cs",
               "RelativeDocumentMoniker": "Ataques\\Proyectile.cs",
               "ToolTip": "C:\\Users\\adrie\\Desktop\\Juego_IDV\\Juego_IDV\\Ataques\\Proyectile.cs",
               "RelativeToolTip": "Ataques\\Proyectile.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAIA9wBYAAAAfAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-30T15:57:50.286Z",
               "EditorCaption": "",
@@ -174,13 +208,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 0,
               "Title": "Player.cs",
               "DocumentMoniker": "C:\\Users\\adrie\\Desktop\\Juego_IDV\\Juego_IDV\\Personajes\\Player.cs",
               "RelativeDocumentMoniker": "Personajes\\Player.cs",
               "ToolTip": "C:\\Users\\adrie\\Desktop\\Juego_IDV\\Juego_IDV\\Personajes\\Player.cs",
               "RelativeToolTip": "Personajes\\Player.cs",
-              "ViewState": "AgIAAEsAAAAAAAAAAAAkwFwAAABAAAAAAAAAAA==",
+              "ViewState": "AgIAAEMAAAAAAAAAAAAYwGIAAAApAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-30T12:18:42.952Z",
               "EditorCaption": "",
@@ -188,13 +222,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 8,
               "Title": "GameLoop.cs",
               "DocumentMoniker": "C:\\Users\\adrie\\Desktop\\Juego_IDV\\Juego_IDV\\GameLoop.cs",
               "RelativeDocumentMoniker": "GameLoop.cs",
               "ToolTip": "C:\\Users\\adrie\\Desktop\\Juego_IDV\\Juego_IDV\\GameLoop.cs",
               "RelativeToolTip": "GameLoop.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAA0AAAAAAAAAA==",
+              "ViewState": "AgIAAIMAAAAAAAAAAIAwwPYAAAAnAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-30T11:51:26.1Z",
               "EditorCaption": "",
@@ -202,7 +236,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 9,
               "Title": "Level.cs",
               "DocumentMoniker": "C:\\Users\\adrie\\Desktop\\Juego_IDV\\Juego_IDV\\Level.cs",
               "RelativeDocumentMoniker": "Level.cs",
@@ -222,7 +256,7 @@
               "RelativeDocumentMoniker": "Object.cs",
               "ToolTip": "C:\\Users\\adrie\\Desktop\\Juego_IDV\\Juego_IDV\\Object.cs",
               "RelativeToolTip": "Object.cs",
-              "ViewState": "AgIAABIAAAAAAAAAAAA4wCMAAAAdAAAAAAAAAA==",
+              "ViewState": "AgIAABMAAAAAAAAAAAAcwCYAAAAcAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-30T11:28:53.981Z",
               "EditorCaption": "",

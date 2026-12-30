@@ -16,9 +16,9 @@ public class Object
 
     private Player player;
 
-    public bool visible;
+    private bool visible;
 
-    public int powerType;
+    private int powerType;
     
     // Constructor -> Inicializa el objeto
     public Object(float x, float y, Player jugador, int tipoPoder)
@@ -107,5 +107,10 @@ public class Object
     public float GetY()
     {
         return objectY;
+    }
+
+    public bool GetVisible()
+    {
+        return visible;
     }
 }
