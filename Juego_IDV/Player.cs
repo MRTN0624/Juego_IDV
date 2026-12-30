@@ -1,5 +1,6 @@
 using Raylib_cs;
 
+// Entidad jugable: contiene el estado, los controles y las físicas del personaje.
 public class Player
 {
     // Posición horizontal del jugador
@@ -65,15 +66,22 @@ public class Player
             moveDirection -= 1;
         }
 
-        // Registra la pulsación del salto
-        if (Raylib.IsKeyPressed(KeyboardKey.W) ||
-           Raylib.IsKeyPressed(KeyboardKey.Up))
+        // Registra la pulsación de la tecla Espacio para saltar.
+        if (Raylib.IsKeyPressed(KeyboardKey.Space))
         {
             jumpRequested = true;
         }
     }
 
-    // Update() -> Actualiza el movimiento del personaje
+    // Descarta el movimiento y el salto pendientes al entrar en pausa.
+    // No modifica la posición, la velocidad vertical ni las colisiones.
+    public void ClearInput()
+    {
+        moveDirection = 0;
+        jumpRequested = false;
+    }
+
+    // Update Method: actualiza el movimiento del personaje en cada paso fijo.
     public void Update(float fixedTimeStep, List<Platform> platforms)
     {
         // Movimiento horizontal
@@ -91,6 +99,10 @@ public class Player
 
         // Consume la solicitud de salto
         jumpRequested = false;
+
+        // Comprueba de nuevo el apoyo en cada actualización.
+        // Si el jugador abandona una plataforma, deja de estar en el suelo.
+        isGrounded = false;
 
         // Aplica la gravedad
         verticalVelocity += Gravity * fixedTimeStep;
@@ -153,11 +165,13 @@ public class Player
         );
     }
 
+    // Devuelve la posición horizontal del personaje.
     public float GetX()
     {
         return playerX;
     }
 
+    // Devuelve la posición vertical del personaje.
     public float GetY()
     {
         return playerY;

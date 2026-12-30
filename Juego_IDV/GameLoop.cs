@@ -1,19 +1,11 @@
 using Raylib_cs;
 using System.Numerics;
 
+// Controla la ventana, el tiempo de simulación y la presentación de los fotogramas.
 public class GameLoop
 {
     // Contexto del patrón State para gestionar las escenas
     private ContextoEscena contextoEscena = new ContextoEscena();
-
-    // Instancia del protagonista del videojuego
-    private Player player = null!;
-
-    // La instancia del nivel
-    private Level level = null!;
-
-    // La cámara
-    private Camera2D camera;
 
     // Superficie de dibujo que conserva la proporción vertical del juego
     private RenderTexture2D gameTexture;
@@ -30,12 +22,9 @@ public class GameLoop
     // Alto de pantalla
     private const int ScreenHeight = 1920;
 
-    // Límites del mundo
+    // Límites del mundo compartidos con EscenaNivel y Player
     public const int WorldWidth = 1080;
     public const int WorldHeight = 3840;
-
-    // Indica si el jugador ha completado el nivel
-    private bool levelCompleted = false;
 
     // Run() -> Comienza la ejecución del videojuego
     public void Run()
@@ -110,29 +99,15 @@ public class GameLoop
         // Crea la ventana con una resolución de 540x960
         Raylib.InitWindow(ScreenWidth / 2, ScreenHeight / 2, "Juego IDV");
 
+        // Escape ya no cierra la ventana por defecto
+        Raylib.SetExitKey(KeyboardKey.Null);
+
         // Crea la superficie de dibujo con la resolución interna del juego
         gameTexture = Raylib.LoadRenderTexture(ScreenWidth, ScreenHeight);
 
         // Establece una frecuencia objetivo de 60 fotogramas por segundo
         Raylib.SetTargetFPS(60);
 
-        // Inicializar personaje en la partida
-        player = new Player(100.0f, Player.GroundY - Player.PlayerSize);
-
-        // Inicializar el nivel
-        level = new Level(WorldWidth, WorldHeight);
-
-        // Inicializar la cámara
-        camera = new Camera2D();
-
-        camera.Offset = new Vector2(ScreenWidth / 2.0f, ScreenHeight / 2.0f);
-
-        camera.Rotation = 0.0f;
-
-        camera.Zoom = 1.1f;
-
-        // Sitúa la cámara correctamente antes del primer fotograma
-        UpdateCamera();
     }
 
     // Delega la lectura de entradas en el contexto
@@ -145,25 +120,6 @@ public class GameLoop
     private void FixedUpdate(double fixedTimeStep)
     {
         contextoEscena.FixedUpdate(fixedTimeStep);
-    }
-
-    // UpdateCamera() -> Sigue al jugador sin mostrar zonas fuera del nivel
-    private void UpdateCamera()
-    {
-        // Calcula la mitad del área visible teniendo en cuenta el zoom
-        float halfVisibleWidth = ScreenWidth / (2.0f * camera.Zoom);
-        float halfVisibleHeight = ScreenHeight / (2.0f * camera.Zoom);
-
-        // Obtiene el centro del jugador
-        float playerCenterX = player.GetX() + Player.PlayerSize / 2.0f;
-        float playerCenterY = player.GetY() + Player.PlayerSize / 2.0f;
-
-        // Limita el objetivo de la cámara a los bordes del mundo
-        float targetX = Math.Clamp(playerCenterX, halfVisibleWidth, WorldWidth - halfVisibleWidth);
-        float targetY = Math.Clamp(playerCenterY, halfVisibleHeight, WorldHeight - halfVisibleHeight);
-
-        // Centra la cámara sobre el objetivo limitado
-        camera.Target = new Vector2(targetX, targetY);
     }
 
     // Dibuja la escena actual del videojuego
@@ -217,18 +173,5 @@ public class GameLoop
 
         // Finaliza el dibujo y presenta el fotograma
         Raylib.EndDrawing();
-    }
-
-    // RestartLevel() -> Reinicia el nivel y devuelve al jugador al inicio
-    private void RestartLevel()
-    {
-        // Crea nuevamente al jugador en su posición inicial
-        player = new Player(100.0f, Player.GroundY - Player.PlayerSize);
-
-        // Reestablece el estado de la partida
-        levelCompleted = false;
-
-        // Actualiza la cámara para mostrar la posición inicial
-        UpdateCamera();
     }
 }

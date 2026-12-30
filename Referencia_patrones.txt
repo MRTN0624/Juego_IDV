@@ -1,0 +1,11 @@
+GameLoop - El bucle del juego
+Update Method - El jugador encapsula su propio método Update().
+Singleton - Personaje jugable
+Component - Clase para las físicas y para renderizar. 
+State - Animaciones de los personajes y cambios de escena
+Observer - Sonidos (observadores) y Nivel (sujeto)
+Dirty Flag - Guardado y carga (si se hace)
+
+Flyweight - 
+Prototype - 
+Command - 

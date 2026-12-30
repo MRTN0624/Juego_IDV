@@ -1,4 +1,5 @@
-﻿public class Program
+// Punto de entrada del videojuego.
+public class Program
 {
     public static void Main()
     {

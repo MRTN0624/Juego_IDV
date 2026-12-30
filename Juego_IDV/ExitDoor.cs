@@ -1,6 +1,7 @@
 using System.Runtime.CompilerServices;
 using Raylib_cs;
 
+// Puerta que permite detectar la finalización del nivel.
 public class ExitDoor
 {
     private float x;
@@ -8,6 +9,7 @@ public class ExitDoor
     private float width;
     private float height;
 
+    // Inicializa la posición y las dimensiones de la salida.
     public ExitDoor(float x, float y, float width, float height)
     {
         this.x = x;
@@ -16,6 +18,7 @@ public class ExitDoor
         this.height = height;
     }
 
+    // Dibuja la puerta en coordenadas del mundo.
     public void Render()
     {
         Raylib.DrawRectangle((int)x, (int)y, (int)width, (int)height, Color.Yellow);
@@ -24,6 +27,7 @@ public class ExitDoor
     // Comprueba si el jugador está tocando la puerta de salida
     public bool CheckCollision(Player player)
     {
+        // Comprueba el solapamiento de los rectángulos en ambos ejes.
         bool horizontalCollision =
             player.GetX() + Player.PlayerSize > x &&
             player.GetX() < x + width;

@@ -1,7 +1,9 @@
 using Raylib_cs;
 
+// Escena que presenta a los integrantes del equipo.
 public class MenuCreditos : IEstadoEscena
 {
+    // Regresa al menú inicial cuando se pulsa B.
     public void ReadInput(ContextoEscena contexto)
     {
         if (Raylib.IsKeyPressed(KeyboardKey.B))
@@ -10,13 +12,15 @@ public class MenuCreditos : IEstadoEscena
         }
     }
 
+    // Este estado no ejecuta la simulación de la partida.
     public void FixedUpdate(ContextoEscena contexto, double fixedTimeStep)
     {
     }
 
+    // Dibuja los nombres del equipo y la opción de regresar.
     public void Render()
     {
-        Raylib.DrawText("CREDITOS", 100, 100, 80, Color.White);
+        Raylib.DrawText("CRÉDITOS", 100, 100, 80, Color.White);
 
         Raylib.DrawText("Martín Carmona Espartero", 100, 300, 40, Color.White);
 

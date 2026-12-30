@@ -1,5 +1,6 @@
 using Raylib_cs;
 
+// Representa la geometría del nivel, sus plataformas y la puerta de salida.
 public class Level
 {
     // Colección de plataformas
@@ -17,6 +18,7 @@ public class Level
     // Alto de pantalla
     private int screenHeight;
 
+    // Construye el escenario con las dimensiones del mundo.
     public Level(int screenWidth, int screenHeight)
     {
         platforms = new List<Platform>();
