@@ -7,6 +7,15 @@ public class EscenaNivel : IEstadoEscena
     // Instancia del protagonista del videojuego
     private Player player;
 
+    // Instancia de los personajes
+    private List<Enemy> enemies = new List<Enemy>();
+
+    // Instancia de los objetos
+    private List<Object> objects = new List<Object>();
+
+    // Lista de proyectiles en el nivel
+    private List<Attack> ataques = new List<Attack>();
+
     // Instancia del nivel
     private Level level;
 
@@ -21,7 +30,19 @@ public class EscenaNivel : IEstadoEscena
     public EscenaNivel()
     {
         // Inicializar personaje en la partida
-        player = new Player(100.0f, Player.GroundY - Player.PlayerSize);
+        player = new Player(100.0f, Player.GroundY - 50, this);
+
+        // Inicializar enemigos
+        //enemies.Add(new BasicEnemy(800, 3670, -75));
+        //enemies.Add(new FlyingEnemy(800, 3670, -75, -75));
+        //enemies.Add(new JumpingEnemy(800, 3670, -45, -750));
+        //enemies.Add(new ShooterEnemy(800, 3670, 2, -50, 0, this));
+
+        // Inicializar objetos
+        //objects.Add(new Object(500.0f, Player.GroundY - player.GetSize() - 50, player, 0));
+        //objects.Add(new Object(600.0f, Player.GroundY - player.GetSize() - 50, player, 1));
+        //objects.Add(new Object(700.0f, Player.GroundY - player.GetSize() - 50, player, 2));
+        //objects.Add(new Object(400.0f, Player.GroundY - player.GetSize() - 50, player, 3));
 
         // Inicializar el nivel
         level = new Level(GameLoop.WorldWidth, GameLoop.WorldHeight);
@@ -62,6 +83,23 @@ public class EscenaNivel : IEstadoEscena
         // Update Method: el jugador encapsula su movimiento y colisiones.
         player.Update((float)fixedTimeStep, level.GetPlatforms());
 
+        foreach (Enemy enemy in enemies)
+        {
+            if (enemy.GetAlive()) enemy.Update((float)fixedTimeStep, level.GetGroundTiles(), level.GetWallTiles(), player);
+        }
+
+        // Actualiza la visibilidad de los objetos
+        foreach (Object objeto in objects)
+        {
+            if (objeto.GetVisible()) objeto.Update((float)fixedTimeStep);
+        }
+
+        // Actualiza la posición de los proyectiles
+        foreach (Attack proyectil in ataques)
+        {
+            if (proyectil.GetActive()) proyectil.Update((float)fixedTimeStep, player, enemies, level.GetAllTiles());
+        }
+
         UpdateCamera();
 
         // Al alcanzar la salida, la simulación pasa a la pantalla de victoria.
@@ -80,6 +118,22 @@ public class EscenaNivel : IEstadoEscena
 
         player.Render();
 
+        foreach (Enemy enemy in enemies)
+        {
+            if (enemy.GetAlive()) enemy.Render();
+        }
+
+        foreach (Object objecto in objects)
+        {
+
+            if (objecto.GetVisible()) objecto.Render();
+        }
+
+        foreach (Attack proyectil in ataques)
+        {
+            if (proyectil.GetActive()) proyectil.Render();
+        }
+
         Raylib.EndMode2D();
     }
 
@@ -91,8 +145,8 @@ public class EscenaNivel : IEstadoEscena
         float halfVisibleHeight = ScreenHeight / (2.0f * camera.Zoom);
 
         // Obtiene el centro del jugador
-        float playerCenterX = player.GetX() + Player.PlayerSize / 2.0f;
-        float playerCenterY = player.GetY() + Player.PlayerSize / 2.0f;
+        float playerCenterX = player.GetX() + player.GetSize() / 2.0f;
+        float playerCenterY = player.GetY() + player.GetSize() / 2.0f;
 
         // Limita el objetivo de la cámara a los bordes del mundo
         float targetX = Math.Clamp(playerCenterX, halfVisibleWidth,
@@ -103,5 +157,15 @@ public class EscenaNivel : IEstadoEscena
 
         // Centra la cámara sobre el objetivo limitado
         camera.Target = new Vector2(targetX, targetY);
+    }
+
+    public void addAttack(Attack proyectil)
+    {
+        ataques.Add(proyectil);
+    }
+
+    public void removeAttack(Attack proyectil)
+    {
+        ataques.Remove(proyectil);
     }
 }

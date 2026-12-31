@@ -4,7 +4,13 @@ using Raylib_cs;
 public class Level
 {
     // Colección de plataformas
-    private List<Platform> platforms = null!;
+    private List<Platform> platforms = new List<Platform>();
+
+    // Colección de tiles del suelo
+    private List<Tile> groundTiles = new List<Tile>();
+
+    // Colección de tiles de la pared
+    private List<Tile> wallTiles = new List<Tile>();
 
     // Instancia de puerta de salida
     private ExitDoor exitDoor = null!; 
@@ -21,7 +27,6 @@ public class Level
     // Construye el escenario con las dimensiones del mundo.
     public Level(int screenWidth, int screenHeight)
     {
-        platforms = new List<Platform>();
         exitDoor = new ExitDoor(240, 260, 60, 90);
 
         // Elaborar lista de plataformas
@@ -49,6 +54,10 @@ public class Level
         platforms.Add(new Platform(400, 520, 180, 20));
         platforms.Add(new Platform(180, 360, 180, 20));
 
+        // Lista de tile
+        wallTiles.Add(new Tile(500, 3670));
+        groundTiles.Add(new Tile(0, 3670));
+
         this.screenWidth = screenWidth;
         this.screenHeight = screenHeight;
     }
@@ -70,6 +79,17 @@ public class Level
             platform.Render();
         }
 
+        // Dibuja los tiles
+        foreach (Tile tile in groundTiles)
+        {
+            tile.Render();
+        }
+
+        foreach (Tile tile in wallTiles)
+        {
+            tile.Render();
+        }
+
         // Dibuja puerta de salida
         exitDoor.Render();
     }
@@ -78,6 +98,24 @@ public class Level
     public List<Platform> GetPlatforms()
     {
         return platforms;
+    }
+
+
+    public List<Tile> GetWallTiles()
+    {
+        return wallTiles;
+    }
+
+    public List<Tile> GetGroundTiles()
+    {
+        return groundTiles;
+    }
+
+    public List<Tile> GetAllTiles()
+    {
+        List<Tile> tiles = groundTiles;
+        tiles.AddRange(wallTiles);
+        return tiles;
     }
 
     // Comprueba si el jugador ha alcanzado la puerta de salida

@@ -29,11 +29,11 @@ public class ExitDoor
     {
         // Comprueba el solapamiento de los rectángulos en ambos ejes.
         bool horizontalCollision =
-            player.GetX() + Player.PlayerSize > x &&
+            player.GetX() + player.GetSize() > x &&
             player.GetX() < x + width;
 
         bool verticalCollision =
-            player.GetY() + Player.PlayerSize > y &&
+            player.GetY() + player.GetSize() > y &&
             player.GetY() < y + height;
 
         return horizontalCollision && verticalCollision;

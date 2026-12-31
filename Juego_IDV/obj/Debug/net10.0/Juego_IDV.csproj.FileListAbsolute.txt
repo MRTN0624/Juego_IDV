@@ -70,3 +70,4 @@ C:\Users\adrie\Desktop\Juego_IDV\Juego_IDV\obj\Debug\net10.0\refint\Juego_IDV.dl
 C:\Users\adrie\Desktop\Juego_IDV\Juego_IDV\obj\Debug\net10.0\Juego_IDV.pdb
 C:\Users\adrie\Desktop\Juego_IDV\Juego_IDV\obj\Debug\net10.0\Juego_IDV.genruntimeconfig.cache
 C:\Users\adrie\Desktop\Juego_IDV\Juego_IDV\obj\Debug\net10.0\ref\Juego_IDV.dll
+C:\Users\adrie\Desktop\Juego_IDV\Juego_IDV\bin\Debug\net10.0\Juego_IDV.runtimeconfig.dev.json
