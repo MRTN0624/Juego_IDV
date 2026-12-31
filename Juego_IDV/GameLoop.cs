@@ -7,10 +7,10 @@ public class GameLoop
     private Player player = null!;
 
     // Instancia de los personajes
-    private Character[] characters = new Character[1];
+    private List<Enemy> enemies = new List<Enemy>();
 
     // Instancia de los objetos
-    private Object[] objects = new Object[4];
+    private List<Object> objects = new List<Object>();
 
     // Lista de proyectiles en el nivel
     private List<Attack> ataques = new List<Attack>();
@@ -124,13 +124,20 @@ public class GameLoop
 
         // Inicializar personaje en la partida
         player = new Player(100.0f, Player.GroundY - 200, this);
-        characters[0] = player;
+
+        // Inicializar enemigos
+        //enemies.Add(new BasicEnemy(800, 3670, -75));
+        //enemies.Add(new FlyingEnemy(800, 3670, -75, -75));
+        //enemies.Add(new JumpingEnemy(800, 3670, -45, -750));
+        //enemies.Add(new ShooterEnemy(800, 3670, 2, -50, 0, this));
 
         // Inicializar objetos
-        objects[0] = new Object(500.0f, Player.GroundY - player.GetSize() - 50, player, 0);
-        objects[1] = new Object(600.0f, Player.GroundY - player.GetSize() - 50, player, 1);
-        objects[2] = new Object(700.0f, Player.GroundY - player.GetSize() - 50, player, 2);
-        objects[3] = new Object(400.0f, Player.GroundY - player.GetSize() - 50, player, 3);
+        //objects.Add(new Object(500.0f, Player.GroundY - player.GetSize() - 50, player, 0));
+        //objects.Add(new Object(600.0f, Player.GroundY - player.GetSize() - 50, player, 1));
+        //objects.Add(new Object(700.0f, Player.GroundY - player.GetSize() - 50, player, 2));
+        //objects.Add(new Object(400.0f, Player.GroundY - player.GetSize() - 50, player, 3));
+
+        // Inicializar enemigos
 
         // Inicializar el nivel
         level = new Level(WorldWidth, WorldHeight);
@@ -178,6 +185,11 @@ public class GameLoop
         // Actualiza al jugador utilizando las plataformas del nivel
         player.Update((float)fixedTimeStep, level.GetPlatforms());
 
+        foreach (Enemy enemy in enemies)
+        {
+            if (enemy.GetAlive()) enemy.Update((float)fixedTimeStep, level.GetGroundTiles(), level.GetWallTiles(), player);
+        }
+
         // Actualiza la visibilidad de los objetos
         foreach (Object objeto in objects)
         {
@@ -187,7 +199,7 @@ public class GameLoop
         // Actualiza la posición de los proyectiles
         foreach (Attack proyectil in ataques)
         {
-            if (proyectil.GetActive()) proyectil.Update((float)fixedTimeStep, characters);
+            if (proyectil.GetActive()) proyectil.Update((float)fixedTimeStep, player, enemies, level.GetAllTiles());
         }
 
         // Comprueba si el jugador ha alcanzado la puerta
@@ -236,6 +248,11 @@ public class GameLoop
 
         // Delega el dibujo del protagonista en player
         player.Render();
+
+        foreach (Enemy enemy in enemies)
+        {
+            if (enemy.GetAlive()) enemy.Render();
+        }
 
         foreach (Object objecto in objects) {
 

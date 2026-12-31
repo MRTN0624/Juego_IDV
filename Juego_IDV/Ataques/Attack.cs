@@ -46,26 +46,22 @@ public class Attack
             );
     }
 
-    public virtual void Update(float fixedTimeStep, Character[] personajes)
+    public virtual void Update(float fixedTimeStep, Player player, List<Enemy> personajes, List<Tile> tiles)
     {
 
     }
 
-    public virtual bool collisionWithCharacter(Character character)
+    public virtual bool collisionWithEnemy(Enemy enemy)
     {
-        if (character.GetAlly() == false)
-        {
             bool horizontalCollision =
-                character.GetX() + character.GetSize() > posX &&
-                character.GetX() < posX + attackSize;
+                enemy.GetX() + enemy.GetSize() > posX &&
+                enemy.GetX() < posX + attackSize;
 
             bool verticalCollision =
-                character.GetY() + character.GetSize() > posX &&
-                character.GetY() < posY + attackSize;
+                enemy.GetY() + enemy.GetSize() > posY &&
+                enemy.GetY() < posY + attackSize;
 
             return horizontalCollision && verticalCollision;
-        }
-        else return false;
     }
 
     public bool GetActive()

@@ -5,10 +5,10 @@ using System.Text;
 
 public class Tile
 {
-    public int posX; 
-    public int posY;
+    public float posX; 
+    public float posY;
 
-    public const int tileSize = 32;
+    private const int size = 50;
     public Tile(int x, int y)
     {
         posX = x;
@@ -17,7 +17,13 @@ public class Tile
 
     public void Render()
     {
-
+        Raylib.DrawRectangle(
+            (int)posX,
+            (int)posY,
+            size,
+            size,
+            Color.DarkGreen
+    );
     }
 
     public float GetX()
@@ -28,5 +34,10 @@ public class Tile
     public float GetY()
     {
         return posY;
+    }
+
+    public int GetSize()
+    {
+        return size;
     }
 }

@@ -17,7 +17,7 @@ public class Sword:Attack
         direction = (int)sX;
     }
 
-    public override void Update(float fixedTimeStep, Character[] personajes)
+    public override void Update(float fixedTimeStep, Player player, List<Enemy> personajes, List<Tile> tiles)
     {
         timer += fixedTimeStep;
 
@@ -29,9 +29,9 @@ public class Sword:Attack
 
         posX += direction * personajes[0].GetSpeedX() * fixedTimeStep;
         posY += direction * personajes[0].GetSpeedY() * fixedTimeStep;
-        foreach (Character c in personajes)
+        foreach (Enemy c in personajes)
         {
-            if (collisionWithCharacter(c))
+            if (collisionWithEnemy(c))
             {
                 c.lossLife(10);
                 active = false;

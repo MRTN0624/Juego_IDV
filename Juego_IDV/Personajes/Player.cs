@@ -1,4 +1,5 @@
 using Raylib_cs;
+using System.Numerics;
 
 public class Player: Character
 {
@@ -12,9 +13,6 @@ public class Player: Character
     // Altura del suelo en coordenadas de pantalla
     public const float GroundY = 3720.0f;
 
-    // Indica si el jugador está apoyado en el suelo
-    private bool isGrounded;
-
     // Almacena una solicitud de salto
     private bool jumpRequested;
 
@@ -23,6 +21,11 @@ public class Player: Character
 
     // Referencia al GameLoop
     GameLoop gameLoop;
+
+    // Indica si se pueden leer acciones
+    private bool playable;
+
+    private float timer;
 
     // Constructor -> Inicializa el personaje
     public Player(float x, float y, GameLoop bucle): base(x,y,200.0f, 0.0f, 50, true, 50)
@@ -37,35 +40,39 @@ public class Player: Character
 
         arm = 0;
 
-        ally = true;
+        playable = true;
     }
 
     // ReadInput() -> Lee las entradas del personaje
     public void ReadInput()
     {
-        moveDirection = 0;
-
-        if (Raylib.IsKeyDown(KeyboardKey.D) ||
-            Raylib.IsKeyDown(KeyboardKey.Right))
+        
+        if (playable)
         {
-            moveDirection += 1;
-        }
+            moveDirection = 0;
+            if (Raylib.IsKeyDown(KeyboardKey.D) ||
+                Raylib.IsKeyDown(KeyboardKey.Right))
+            {
+                moveDirection += 1;
+            }
 
-        if (Raylib.IsKeyDown(KeyboardKey.A) ||
-            Raylib.IsKeyDown(KeyboardKey.Left))
-        {
-            moveDirection -= 1;
-        }
+            if (Raylib.IsKeyDown(KeyboardKey.A) ||
+                Raylib.IsKeyDown(KeyboardKey.Left))
+            {
+                moveDirection -= 1;
+            }
 
-        // Registra la pulsación del salto
-        if (Raylib.IsKeyPressed(KeyboardKey.W) ||
-           Raylib.IsKeyPressed(KeyboardKey.Up))
-        {
-            jumpRequested = true;
-        }
+            // Registra la pulsación del salto
+            if (Raylib.IsKeyPressed(KeyboardKey.W) ||
+               Raylib.IsKeyPressed(KeyboardKey.Up))
+            {
+                jumpRequested = true;
+            }
 
-        if (Raylib.IsKeyPressed(KeyboardKey.Enter)){
-            ataque();
+            if (Raylib.IsKeyPressed(KeyboardKey.Enter))
+            {
+                ataque();
+            }
         }
     }
 
@@ -118,7 +125,7 @@ public class Player: Character
                 pos += characterSize;
             }
 
-            Proyectile proyectile = new Proyectile(pos, posY, speed, 0);
+            Proyectile proyectile = new Proyectile(pos, posY, speed, 0, true);
             gameLoop.addAttack(proyectile);
             break;
         }
@@ -129,14 +136,27 @@ public class Player: Character
     {
         base.Update();
 
-        if (moveDirection == 1 || moveDirection == -1) horizontalSpeed = 200;
+        if (!playable)
+        {
+            timer += fixedTimeStep;
+
+            if (timer >= 0.5f)
+            {
+                playable = true;
+                horizontalSpeed = 200;
+            }
+        }
+
+        else timer = 0;
+
+        if ((moveDirection == 1 || moveDirection == -1) && playable) horizontalSpeed = 200;
         // Movimiento horizontal
         posX += moveDirection * horizontalSpeed * fixedTimeStep;
         
         // Movimiento horizontal de acuerdo a los límites horizontales del escenario
         posX = Math.Clamp(posX, 0.0f, GameLoop.WorldWidth - characterSize);
 
-        if (moveDirection == 0) horizontalSpeed = 0;
+        if (moveDirection == 0 && playable) horizontalSpeed = 0;
 
         // Inicia el salto únicamente desde el suelo
         if (jumpRequested && isGrounded)
@@ -222,5 +242,13 @@ public class Player: Character
     public int GetDirection()
     {
         return moveDirection;
+    }
+
+    public void RecibirDanho(int direction, int danho)
+    {
+        playable = false;
+        lossLife(danho);
+        moveDirection = direction;
+        horizontalSpeed = 300.0f;
     }
 }

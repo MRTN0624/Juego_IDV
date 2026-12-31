@@ -29,8 +29,9 @@ public class Character
     // Estado de vivo
     protected bool alive;
 
-    // Aliado o enemigo
-    protected bool ally;
+
+    // Indica si el jugador está apoyado en el suelo
+    protected bool isGrounded;
 
     public Character(float x, float y, float speedX, float speedY, int size, bool gravityAffects, int vida)
     {
@@ -43,7 +44,7 @@ public class Character
         else gravity = 0.0f;
         life = vida;
         alive = true;
-        ally = false;
+        isGrounded = false;
     }
 
     protected void Update()
@@ -79,14 +80,14 @@ public class Character
         return characterSize;
     }
 
-    public bool GetAlly()
+    public bool GetAlive()
     {
-        return ally;
+        return alive;
     }
 
     public void lossLife(int danho)
     {
         life -= danho;
-        Console.WriteLine(life);
+        Console.WriteLine(life.ToString());
     }
 }
