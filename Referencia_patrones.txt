@@ -5,7 +5,6 @@ Component - Clase para las físicas y para renderizar.
 State - Animaciones de los personajes y cambios de escena
 Observer - Sonidos (observadores) y Nivel (sujeto)
 Dirty Flag - Guardado y carga (si se hace)
-
-Flyweight - 
-Prototype - 
-Command - 
+Flyweight - Sprites del escenario
+Prototype - Clase para clonar enemigos
+Command - Reconfigurar controles (si se hace)
