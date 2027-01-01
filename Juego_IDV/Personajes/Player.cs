@@ -1,8 +1,11 @@
 using Raylib_cs;
 using System.Numerics;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 public class Player: Character
 {
+    // Instancia única del jugador
+    private static Player instance;
 
     // Dirección horizontal del jugador: -1 (izquierda), 0 (quieto), 1 (derecha)
     private int moveDirection;
@@ -28,7 +31,7 @@ public class Player: Character
     private float timer;
 
     // Constructor -> Inicializa el personaje
-    public Player(float x, float y, EscenaNivel niv): base(x,y,200.0f, 0.0f, 50, true, 50)
+    private Player(float x, float y, EscenaNivel niv): base(x,y,200.0f, 0.0f, 50, true, 50)
     {
 
         nivel = niv;
@@ -41,6 +44,18 @@ public class Player: Character
         arm = 0;
 
         playable = true;
+    }
+
+    public static void InitPlayer(float x, float y, EscenaNivel niv)
+    {
+        if (instance == null)
+        {
+            instance = new Player(x, y, niv);
+        }
+    }
+    public static Player GetInstance()
+    {
+        return instance; 
     }
 
     // ReadInput() -> Lee las entradas del personaje
