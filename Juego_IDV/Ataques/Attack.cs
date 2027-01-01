@@ -1,10 +1,10 @@
-﻿using Raylib_cs;
+using Raylib_cs;
 using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Timers;
 
-public class Attack
+public class Attack : GameObject
 {
     protected float posX;
     protected float posY;
@@ -23,6 +23,9 @@ public class Attack
         attackSize = 50;  
         color = Color.Gray;
         active = true;
+        EstablecerRenderComponent(new RectangleRenderComponent(
+            () => new Rectangle(posX, posY, attackSize, attackSize),
+            () => color));
     }
 
     public float GetX()
@@ -33,17 +36,6 @@ public class Attack
     public float GetY()
     {
         return posY;
-    }
-
-    public void Render()
-    {
-        Raylib.DrawRectangle(
-            (int)posX,
-            (int)posY,
-            attackSize,
-            attackSize,
-            color
-            );
     }
 
     public virtual void Update(float fixedTimeStep, Player player, List<Enemy> personajes, List<Tile> tiles)

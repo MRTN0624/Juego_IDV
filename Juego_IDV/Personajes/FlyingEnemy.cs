@@ -1,23 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-public class FlyingEnemy:Enemy
+// Enemigo volador: utiliza movimiento libre sin aplicar gravedad.
+public class FlyingEnemy : Enemy
 {
-
     public FlyingEnemy(float x, float y, float sX, float sY) : base(x, y)
     {
-        horizontalSpeed = sX;
-        verticalSpeed = sY;
+        EstablecerVelocidad(sX, sY);
     }
 
-    public override void Update(float fixedTimeStep, List<Tile> groundTiles, List<Tile> wallTiles, Player player)
+    public override void Update(float fixedTimeStep, List<Tile> groundTiles,
+        List<Tile> wallTiles, Player player)
     {
-        commonUpdate(fixedTimeStep, groundTiles, wallTiles, player);
+        commonUpdate(groundTiles, player);
+        if (!GetAlive()) return;
 
-        //if (isGrounded) verticalSpeed = -verticalSpeed;
-
-        posX += horizontalSpeed * fixedTimeStep;
-        posY += verticalSpeed * fixedTimeStep;
+        MoverHorizontalmente(fixedTimeStep, wallTiles);
+        MoverVerticalmente(fixedTimeStep);
     }
 }

@@ -30,6 +30,9 @@ public class Player: Character
 
     private float timer;
 
+    // State: el jugador conserva la lógica y delega su animación.
+    private readonly ContextoJugador contextoJugador = new ContextoJugador();
+
     // Constructor -> Inicializa el personaje
     private Player(float x, float y, EscenaNivel niv): base(x,y,200.0f, 0.0f, 50, true, 50)
     {
@@ -38,21 +41,58 @@ public class Player: Character
 
         moveDirection = 0;
 
-        isGrounded = posY + characterSize >= GroundY;
+        fisicas.InicializarApoyo(GroundY);
         jumpRequested = false;
 
         arm = 0;
 
         playable = true;
+        EstablecerRenderComponent(new PlayerRenderComponent(this, contextoJugador));
     }
 
     public static void InitPlayer(float x, float y, EscenaNivel niv)
     {
+        // Crea la instancia del jugador si todavía no existe.
         if (instance == null)
         {
             instance = new Player(x, y, niv);
         }
+        else
+        {
+            // Reinicia la instancia existente para una nueva partida.
+            instance.ResetPlayer(x, y, niv);
+        }
     }
+
+    // Reinicia el estado del jugador sin crear una nueva instancia.
+    private void ResetPlayer(float x, float y, EscenaNivel niv)
+    {
+        // Actualiza la referencia al nivel actual.
+        nivel = niv;
+
+        // Reinicia el estado físico sin recrear el componente del Singleton.
+        fisicas.Reiniciar(x, y, 200.0f, 0.0f);
+
+        // Restablece la vida del personaje.
+        life = 50;
+        alive = true;
+
+        // Restablece el movimiento y el salto.
+        moveDirection = 0;
+        fisicas.InicializarApoyo(GroundY);
+        jumpRequested = false;
+
+        // Elimina el arma equipada.
+        arm = 0;
+
+        // Restablece los controles y el temporizador de daño.
+        playable = true;
+        timer = 0.0f;
+
+        // El Singleton conserva el objeto, pero no la animación anterior.
+        contextoJugador.CambiarEstado(new AIdle());
+    }
+
     public static Player GetInstance()
     {
         return instance; 
@@ -62,7 +102,7 @@ public class Player: Character
     public void ReadInput()
     {
         
-        if (playable)
+        if (playable && alive)
         {
             moveDirection = 0;
             if (Raylib.IsKeyDown(KeyboardKey.D) ||
@@ -77,14 +117,14 @@ public class Player: Character
                 moveDirection -= 1;
             }
 
-            // Registra la pulsación del salto
-            if (Raylib.IsKeyPressed(KeyboardKey.W) ||
-               Raylib.IsKeyPressed(KeyboardKey.Up))
+            // Registra la pulsación de la tecla Espacio para saltar.
+            if (Raylib.IsKeyPressed(KeyboardKey.Space))
             {
                 jumpRequested = true;
             }
 
-            if (Raylib.IsKeyPressed(KeyboardKey.Enter))
+            // Ejecuta el ataque con el arma equipada.
+            if (Raylib.IsKeyPressed(KeyboardKey.Q))
             {
                 ataque();
             }
@@ -94,54 +134,56 @@ public class Player: Character
     protected void ataque()
     {
         float speed = 0;
-        float pos = posX;
+        float pos = fisicas.X;
         switch (arm)
         {
             case 1:
-                if (isGrounded)
+                if (fisicas.IsGrounded)
                 {
                     if (moveDirection == -1)
                     {
                         speed = -1;
-                        pos -= characterSize;
+                        pos -= fisicas.Size;
                     }
                     else
                     {
                         speed = 1;
-                        pos += characterSize;
+                        pos += fisicas.Size;
                     }
-                    Attack espadazo = new Sword(pos, posY, speed, 0);
+                    Attack espadazo = new Sword(pos, fisicas.Y, speed, 0);
                     nivel.addAttack(espadazo);
+                    contextoJugador.CambiarEstado(new AAtaqueEspada());
                 }
                 break;
             case 2:
             if (moveDirection == -1)
             {
                 speed = -500;
-                pos -= characterSize - 30;
+                pos -= fisicas.Size - 30;
             }
             else
             {
                 speed = 500;
-                pos += characterSize;
+                pos += fisicas.Size;
             }
-            Boomerang boomerang = new Boomerang(pos, posY, speed, 0, moveDirection);
+            Boomerang boomerang = new Boomerang(pos, fisicas.Y, speed, 0, moveDirection);
                 nivel.addAttack(boomerang);
+                contextoJugador.CambiarEstado(new AAtaqueBoomerang());
             break;
         case 3:
             if (moveDirection == -1)
             {
                 speed = -500;
-                pos -= characterSize - 30;
+                pos -= fisicas.Size - 30;
             }
             else
             {
                 speed = 500;
-                pos += characterSize;
+                pos += fisicas.Size;
             }
 
-            Proyectile proyectile = new Proyectile(pos, posY, speed, 0, true);
-                nivel.addAttack(proyectile);
+            if (nivel.IntentarDisparar(pos, fisicas.Y, speed, 0, true))
+                contextoJugador.CambiarEstado(new AAtaqueDisparo());
             break;
         }
     }
@@ -150,6 +192,7 @@ public class Player: Character
     public void Update(float fixedTimeStep, List<Platform> platforms)
     {
         base.Update();
+        if (!alive) return;
 
         if (!playable)
         {
@@ -158,90 +201,53 @@ public class Player: Character
             if (timer >= 0.5f)
             {
                 playable = true;
-                horizontalSpeed = 200;
+                fisicas.EstablecerVelocidadHorizontal(200.0f);
             }
         }
 
         else timer = 0;
 
-        if ((moveDirection == 1 || moveDirection == -1) && playable) horizontalSpeed = 200;
-        // Movimiento horizontal
-        posX += moveDirection * horizontalSpeed * fixedTimeStep;
-        
-        // Movimiento horizontal de acuerdo a los límites horizontales del escenario
-        posX = Math.Clamp(posX, 0.0f, GameLoop.WorldWidth - characterSize);
+        if ((moveDirection == 1 || moveDirection == -1) && playable)
+            fisicas.EstablecerVelocidadHorizontal(200.0f);
 
-        if (moveDirection == 0 && playable) horizontalSpeed = 0;
+        fisicas.MoverHorizontalmente(fixedTimeStep, moveDirection, GameLoop.WorldWidth);
 
-        // Inicia el salto únicamente desde el suelo
-        if (jumpRequested && isGrounded)
-        {
-            verticalSpeed = JumpSpeed;
-            isGrounded = false;
-        }
+        if (moveDirection == 0 && playable)
+            fisicas.EstablecerVelocidadHorizontal(0.0f);
 
-        // Consume la solicitud de salto
+        if (jumpRequested)
+            fisicas.Saltar(JumpSpeed);
+
         jumpRequested = false;
 
-        // Aplica la gravedad
-        verticalSpeed += gravity * fixedTimeStep;
+        fisicas.AplicarGravedad(fixedTimeStep);
+        fisicas.MoverVerticalmente(fixedTimeStep, platforms, GroundY);
 
-        // Guarda la posición vertical anterior para detectar aterrizajes
-        float previousY = posY;
-
-        // Actualiza la posición vertical
-        posY += verticalSpeed * fixedTimeStep;
-
-        // Comprueba si el jugador aterriza sobre alguna plataforma
-        if (verticalSpeed >= 0.0f)
-        {
-            foreach (Platform platform in platforms)
-            {
-                // Comprueba si el jugador coincide horizontalmente con la plataforma
-                bool horizontalCollision =
-                    posX + characterSize > platform.GetX() &&
-                    posX < platform.GetX() + platform.GetWidth();
-
-                // Comprueba si los pies cruzan la superficie desde arriba
-                bool verticalCollision =
-                    previousY + characterSize <= platform.GetY() &&
-                    posY + characterSize >= platform.GetY();
-
-                if (horizontalCollision && verticalCollision)
-                {
-                    // Coloca al jugador encima de la plataforma
-                    posY = platform.GetY() - characterSize;
-
-                    // Detiene la caída y permite volver a saltar
-                    verticalSpeed = 0.0f;
-                    isGrounded = true;
-
-                    break;
-                }
-            }
-        }
-
-        // Detecta la colisión con el suelo al caer
-        if (verticalSpeed >= 0.0f &&
-            posY + characterSize >= GroundY)
-        {
-            posY = GroundY - characterSize;
-            verticalSpeed = 0.0f;
-            isGrounded = true;
-        }        
+        // Los estados reciben la posición y el apoyo ya actualizados.
+        contextoJugador.Update(this, fixedTimeStep);
     }
 
-    // Render() -> Dibuja al jugador
-    public void Render()
+    public bool EstaEnSuelo()
     {
-        // Dibuja al personaje como un cuadrado azul
-        Raylib.DrawRectangle(
-            (int)posX,
-            (int)posY,
-            characterSize,
-            characterSize,
-            Color.Blue
-        );
+        return fisicas.IsGrounded;
+    }
+
+    public bool PuedeControlarse()
+    {
+        return playable && alive;
+    }
+
+    // Resultado de la partida: el nivel decide cuándo mostrar la pantalla final.
+    public void MostrarVictoria()
+    {
+        ClearInput();
+        contextoJugador.CambiarEstado(new AVictoria());
+    }
+
+    public void MostrarDerrota()
+    {
+        ClearInput();
+        contextoJugador.CambiarEstado(new ADerrota());
     }
 
     public void obteinArm(int arma)
@@ -261,10 +267,24 @@ public class Player: Character
 
     public void RecibirDanho(int direction, int danho)
     {
+        if (!alive) return;
+
         playable = false;
+        jumpRequested = false;
         lossLife(danho);
         moveDirection = direction;
-        horizontalSpeed = 300.0f;
+        fisicas.EstablecerVelocidadHorizontal(300.0f);
+
+        // La muerte debe detectarse en el mismo paso que el daño letal.
+        if (life <= 0)
+        {
+            alive = false;
+            // EscenaNivel seleccionará la pose de derrota y la pantalla final.
+        }
+        else
+        {
+            contextoJugador.CambiarEstado(new ADanio());
+        }
     }
 
     public void ClearInput()

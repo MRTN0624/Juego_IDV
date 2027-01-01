@@ -6,7 +6,11 @@ public class MenuInicial : IEstadoEscena
     // Procesa las opciones del menú. Solo se permite una transición por lectura.
     public void ReadInput(ContextoEscena contexto)
     {
-        if (Raylib.IsKeyPressed(KeyboardKey.C))
+        if (Raylib.IsKeyPressed(KeyboardKey.X))
+        {
+            contexto.SolicitarSalida();
+        }
+        else if (Raylib.IsKeyPressed(KeyboardKey.C))
         {
             contexto.CambiarEstado(new MenuCreditos());
         }
@@ -18,9 +22,13 @@ public class MenuInicial : IEstadoEscena
         {
             contexto.CambiarEstado(new MenuOpciones());
         }
+        else if (Raylib.IsKeyPressed(KeyboardKey.T))
+        {
+            contexto.CambiarEstado(new EscenaPruebas());
+        }
         else if (Raylib.IsKeyPressed(KeyboardKey.J))
         {
-            contexto.CambiarEstado(new MenuSelector());
+            contexto.CambiarEstado(new MenuSelector(contexto.NivelMaximoDesbloqueado));
         }
     }
 
@@ -41,5 +49,9 @@ public class MenuInicial : IEstadoEscena
         Raylib.DrawText("H - Ayuda", 100, 460, 40, Color.White);
 
         Raylib.DrawText("O - Opciones", 100, 540, 40, Color.White);
+
+        Raylib.DrawText("T - Laboratorio de pruebas", 100, 620, 40, Color.White);
+
+        Raylib.DrawText("X - Salir", 100, 700, 40, Color.White);
     }
 }

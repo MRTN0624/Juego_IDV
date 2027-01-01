@@ -3,6 +3,13 @@ using Raylib_cs;
 // Estado intermedio que simula la preparación del nivel.
 public class PantallaCarga : IEstadoEscena
 {
+    private readonly int numeroNivel;
+
+    public PantallaCarga(int numeroNivel)
+    {
+        this.numeroNivel = numeroNivel;
+    }
+
     // Tiempo de simulación acumulado, expresado en segundos.
     private double tiempoTranscurrido = 0.0;
 
@@ -22,7 +29,7 @@ public class PantallaCarga : IEstadoEscena
         if (tiempoTranscurrido >= TiempoCarga)
         {
             // Crea la partida cuando finaliza la espera.
-            contexto.CambiarEstado(new EscenaNivel());
+            contexto.CambiarEstado(new EscenaNivel(numeroNivel));
         }
     }
 
@@ -31,6 +38,6 @@ public class PantallaCarga : IEstadoEscena
     {
         Raylib.DrawText("CARGANDO...", 100, 100, 80, Color.White);
 
-        Raylib.DrawText("Preparando el nivel", 100, 300, 40, Color.White);
+        Raylib.DrawText($"Preparando el nivel {numeroNivel}", 100, 300, 40, Color.White);
     }
 }

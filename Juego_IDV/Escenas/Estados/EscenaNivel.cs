@@ -6,44 +6,52 @@ public class EscenaNivel : IEstadoEscena
 {
 
     // Instancia de los personajes
-    private List<Enemy> enemies = new List<Enemy>();
+    protected readonly List<Enemy> enemies = new List<Enemy>();
 
     // Instancia de los objetos
-    private List<Object> objects = new List<Object>();
+    protected readonly List<Object> objects = new List<Object>();
 
-    // Lista de proyectiles en el nivel
-    private List<Attack> ataques = new List<Attack>();
+    // Ataques no reutilizados: espada y boomerang.
+    protected readonly List<Attack> ataques = new List<Attack>();
 
-    // Instancia del nivel
+    // Object Pool compartido por los disparos del jugador y los enemigos.
+    protected readonly ProyectilePool poolProyectiles = new ProyectilePool(32);
+
+    // Identidad del nivel para conservarla al ganar o perder.
+    private readonly int numeroNivel;
+    private readonly bool laboratorio;
     private Level level;
 
     // Cámara
     private Camera2D camera;
+
+    // Conserva unos instantes la pose final antes de cambiar de escena.
+    private IEstadoEscena? escenaResultado;
+    private double tiempoResultado;
+    private const double DuracionResultado = 0.65;
 
     // Ancho y alto de pantalla
     private const int ScreenWidth = 1080;
     private const int ScreenHeight = 1920;
 
     // Inicializa una nueva partida con los parámetros originales.
-    public EscenaNivel()
+    public EscenaNivel(int numeroNivel = 1) : this(numeroNivel, false) { }
+
+    // La subclase de pruebas utiliza la misma simulación con un escenario vacío.
+    protected EscenaNivel(int numeroNivel, bool laboratorio)
     {
+        if (numeroNivel < 1 || numeroNivel > ContextoEscena.TotalNiveles)
+            throw new ArgumentOutOfRangeException(nameof(numeroNivel));
+        this.numeroNivel = numeroNivel;
+        this.laboratorio = laboratorio;
         // Inicializar personaje en la partida
         Player.InitPlayer(100.0f, Player.GroundY - 50, this);
 
-        // Inicializar enemigos
-        //enemies.Add(new BasicEnemy(800, 3670, -75));
-        //enemies.Add(new FlyingEnemy(800, 3670, -75, -75));
-        //enemies.Add(new JumpingEnemy(800, 3670, -45, -750));
-        //enemies.Add(new ShooterEnemy(800, 3670, 2, -50, 0, this));
-
-        // Inicializar objetos
-        //objects.Add(new Object(500.0f, Player.GroundY - player.GetSize() - 50, player, 0));
-        //objects.Add(new Object(600.0f, Player.GroundY - player.GetSize() - 50, player, 1));
-        //objects.Add(new Object(700.0f, Player.GroundY - player.GetSize() - 50, player, 2));
-        //objects.Add(new Object(400.0f, Player.GroundY - player.GetSize() - 50, player, 3));
+        // El nivel comienza sin enemigos ni recogibles.
+        // EscenaPruebas conserva la generación bajo demanda.
 
         // Inicializar el nivel
-        level = new Level(GameLoop.WorldWidth, GameLoop.WorldHeight);
+        level = new Level(GameLoop.WorldWidth, GameLoop.WorldHeight, laboratorio, numeroNivel);
 
         // Inicializar la cámara
         camera = new Camera2D();
@@ -59,8 +67,10 @@ public class EscenaNivel : IEstadoEscena
     }
 
     // Procesa la pausa o delega los controles en el jugador.
-    public void ReadInput(ContextoEscena contexto)
+    public virtual void ReadInput(ContextoEscena contexto)
     {
+        if (escenaResultado != null) return;
+
         if (Raylib.IsKeyPressed(KeyboardKey.Escape))
         {
             // Descarta las entradas pendientes antes de detener la partida.
@@ -76,8 +86,16 @@ public class EscenaNivel : IEstadoEscena
     }
 
     // Actualiza la partida únicamente mientras este estado está activo.
-    public void FixedUpdate(ContextoEscena contexto, double fixedTimeStep)
+    public virtual void FixedUpdate(ContextoEscena contexto, double fixedTimeStep)
     {
+        if (escenaResultado != null)
+        {
+            tiempoResultado += fixedTimeStep;
+            if (tiempoResultado >= DuracionResultado)
+                contexto.CambiarEstado(escenaResultado);
+            return;
+        }
+
         // Update Method: el jugador encapsula su movimiento y colisiones.
         Player.GetInstance().Update((float)fixedTimeStep, level.GetPlatforms());
 
@@ -92,23 +110,50 @@ public class EscenaNivel : IEstadoEscena
             if (objeto.GetVisible()) objeto.Update((float)fixedTimeStep);
         }
 
-        // Actualiza la posición de los proyectiles
-        foreach (Attack proyectil in ataques)
+        // Cada entidad actualiza su propio comportamiento (Update Method).
+        // Se obtiene la colección de tiles una sola vez, si hay ataques activos.
+        List<Tile>? tilesAtaques = null;
+        foreach (Attack ataque in ataques)
         {
-            if (proyectil.GetActive()) proyectil.Update((float)fixedTimeStep, Player.GetInstance(), enemies, level.GetAllTiles());
+            if (ataque.GetActive())
+            {
+                tilesAtaques ??= level.GetAllTiles();
+                ataque.Update((float)fixedTimeStep, Player.GetInstance(), enemies, tilesAtaques);
+            }
+        }
+
+        ataques.RemoveAll(a => !a.GetActive());
+        if (poolProyectiles.Activos > 0)
+        {
+            tilesAtaques ??= level.GetAllTiles();
+            poolProyectiles.Update((float)fixedTimeStep, Player.GetInstance(), enemies, tilesAtaques);
         }
 
         UpdateCamera();
 
-        // Al alcanzar la salida, la simulación pasa a la pantalla de victoria.
-        if (level.CheckExit(Player.GetInstance()))
+        ComprobarResultado(contexto);
+    }
+
+    protected virtual void ComprobarResultado(ContextoEscena contexto)
+    {
+        // La derrota tiene prioridad si se alcanza la salida y se muere
+        // en el mismo paso de simulación.
+        Player jugador = Player.GetInstance();
+        if (!jugador.GetAlive())
         {
-            contexto.CambiarEstado(new PantallaVictoria());
+            jugador.MostrarDerrota();
+            escenaResultado = new PantallaGameOver(numeroNivel);
+        }
+        else if (level.CheckExit(jugador))
+        {
+            jugador.MostrarVictoria();
+            contexto.DesbloquearSiguienteNivel(numeroNivel);
+            escenaResultado = new PantallaVictoria(numeroNivel);
         }
     }
 
     // Dibuja el mundo y el jugador utilizando las coordenadas de la cámara.
-    public void Render()
+    public virtual void Render()
     {
         Raylib.BeginMode2D(camera);
 
@@ -132,7 +177,10 @@ public class EscenaNivel : IEstadoEscena
             if (proyectil.GetActive()) proyectil.Render();
         }
 
+        poolProyectiles.Render();
         Raylib.EndMode2D();
+        if (!laboratorio)
+            Raylib.DrawText($"Nivel {numeroNivel}", 25, 25, 32, Color.White);
     }
 
     // Sigue al jugador sin mostrar zonas fuera del nivel
@@ -155,6 +203,11 @@ public class EscenaNivel : IEstadoEscena
 
         // Centra la cámara sobre el objetivo limitado
         camera.Target = new Vector2(targetX, targetY);
+    }
+
+    public bool IntentarDisparar(float x, float y, float velocidadX, float velocidadY, bool aliado)
+    {
+        return poolProyectiles.IntentarObtener(x, y, velocidadX, velocidadY, aliado);
     }
 
     public void addAttack(Attack proyectil)

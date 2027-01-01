@@ -1,16 +1,22 @@
 using Raylib_cs;
 
-// Escena de derrota preparada para conectarse al futuro sistema de vida.
-// La transición desde EscenaNivel se incorporará cuando exista dicha mecánica.
+// Escena de derrota de la partida normal.
 public class PantallaGameOver : IEstadoEscena
 {
+    private readonly int numeroNivel;
+
+    public PantallaGameOver(int numeroNivel)
+    {
+        this.numeroNivel = numeroNivel;
+    }
+
     // Permite empezar una partida nueva o regresar al menú inicial.
     public void ReadInput(ContextoEscena contexto)
     {
         if (Raylib.IsKeyPressed(KeyboardKey.R))
         {
             // Una nueva instancia reinicia el nivel desde el principio.
-            contexto.CambiarEstado(new EscenaNivel());
+            contexto.CambiarEstado(new EscenaNivel(numeroNivel));
         }
         else if (Raylib.IsKeyPressed(KeyboardKey.B))
         {
@@ -28,7 +34,7 @@ public class PantallaGameOver : IEstadoEscena
     {
         Raylib.DrawText("FIN DE LA PARTIDA", 100, 100, 80, Color.Red);
 
-        Raylib.DrawText("R - Reiniciar nivel", 100, 300, 40, Color.White);
+        Raylib.DrawText($"R - Reiniciar nivel {numeroNivel}", 100, 300, 40, Color.White);
 
         Raylib.DrawText("B - Volver al menú inicial", 100, 380, 40, Color.White);
     }

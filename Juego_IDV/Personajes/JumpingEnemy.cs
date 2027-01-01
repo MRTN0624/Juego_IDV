@@ -1,37 +1,25 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-public class JumpingEnemy:Enemy
+// Enemigo saltarín: salta cuando está apoyado y vuelve a hacerlo al aterrizar.
+public class JumpingEnemy : Enemy
 {
+    private readonly float jumpSpeed;
 
-    float moveSpeed;
-    float jumpSpeed;
     public JumpingEnemy(float x, float y, float sX, float sY) : base(x, y)
     {
-        horizontalSpeed = sX;
-        moveSpeed = horizontalSpeed;
-        verticalSpeed = sY;
-        jumpSpeed = verticalSpeed;
+        EstablecerVelocidad(sX, 0.0f);
+        jumpSpeed = sY;
     }
 
-    public override void Update(float fixedTimeStep, List<Tile> groundTiles, List<Tile> wallTiles, Player player)
+    public override void Update(float fixedTimeStep, List<Tile> groundTiles,
+        List<Tile> wallTiles, Player player)
     {
-        commonUpdate(fixedTimeStep, groundTiles, wallTiles, player);
+        commonUpdate(groundTiles, player);
+        if (!GetAlive()) return;
 
-        posX += horizontalSpeed * fixedTimeStep;
+        if (EstaEnSuelo())
+            Saltar(jumpSpeed);
 
-        // Inicia el salto únicamente desde el suelo
-        if (!isGrounded)
-        {
-            verticalSpeed = jumpSpeed;
-            isGrounded = false;
-        }
-
-        // Aplica la gravedad
-        verticalSpeed += gravity * fixedTimeStep;
-
-        // Actualiza la posición vertical
-        posY += verticalSpeed * fixedTimeStep;
+        MoverHorizontalmente(fixedTimeStep, wallTiles);
+        AplicarGravedad(fixedTimeStep);
+        MoverVerticalmente(fixedTimeStep, groundTiles);
     }
 }

@@ -40,7 +40,7 @@ public class GameLoop
 
         // Mientras no se solicite cerrar la ventana,
         // el videojuego continúa ejecutándose
-        while (!Raylib.WindowShouldClose())
+        while (!Raylib.WindowShouldClose() && !contextoEscena.SalidaSolicitada)
         {
             // Obtiene el tiempo actual
             double currentTime = Raylib.GetTime();
@@ -69,6 +69,12 @@ public class GameLoop
             // Lee las entradas
             ReadInput();
 
+            // Si el menú solicita salir, termina el bucle y libera los recursos.
+            if (contextoEscena.SalidaSolicitada)
+            {
+                break;
+            }
+
             // Mientras haya tiempo suficiente para un paso fijo de simulación
             while (lag >= FixedTimeStep)
             {
@@ -82,6 +88,9 @@ public class GameLoop
             // Dibuja el estado actual del videojuego
             Render();
         }
+
+        // Guarda cualquier cambio pendiente al cerrar por X o por la ventana.
+        contextoEscena.GuardarProgreso();
 
         // Libera la superficie de dibujo del juego
         Raylib.UnloadRenderTexture(gameTexture);
@@ -99,7 +108,7 @@ public class GameLoop
         // Crea la ventana con una resolución de 540x960
         Raylib.InitWindow(ScreenWidth / 2, ScreenHeight / 2, "Juego IDV");
 
-        // Escape ya no cierra la ventana por defecto
+        // Desactiva la salida global por teclado; ESC se reserva para la pausa.
         Raylib.SetExitKey(KeyboardKey.Null);
 
         // Crea la superficie de dibujo con la resolución interna del juego

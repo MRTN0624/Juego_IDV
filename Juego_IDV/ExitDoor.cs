@@ -2,7 +2,7 @@ using System.Runtime.CompilerServices;
 using Raylib_cs;
 
 // Puerta que permite detectar la finalización del nivel.
-public class ExitDoor
+public class ExitDoor : GameObject
 {
     private float x;
     private float y;
@@ -16,12 +16,9 @@ public class ExitDoor
         this.y = y;
         this.width = width;
         this.height = height;
-    }
-
-    // Dibuja la puerta en coordenadas del mundo.
-    public void Render()
-    {
-        Raylib.DrawRectangle((int)x, (int)y, (int)width, (int)height, Color.Yellow);
+        EstablecerRenderComponent(new RectangleRenderComponent(
+            () => new Rectangle(this.x, this.y, this.width, this.height),
+            () => Color.Yellow));
     }
 
     // Comprueba si el jugador está tocando la puerta de salida

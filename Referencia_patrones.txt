@@ -1,10 +1,14 @@
-GameLoop - El bucle del juego
+Game Loop - El bucle del juego.
 Update Method - El jugador encapsula su propio método Update().
-Singleton - Personaje jugable
-Component - Clase para las físicas y para renderizar. 
-State - Animaciones de los personajes y cambios de escena
-Observer - Sonidos (observadores) y Nivel (sujeto)
-Dirty Flag - Guardado y carga (si se hace)
-Flyweight - Sprites del escenario
-Prototype - Clase para clonar enemigos
-Command - Reconfigurar controles (si se hace)
+Singleton - Personaje jugable.
+State - Animaciones de los personajes y cambios de escena.
+Subclass Sandbox - Comportamiento de los enemigos mediante operaciones
+comunes proporcionadas por la clase Enemy y utilizadas por sus subclases.
+Component - Clase para las físicas y para renderizar.
+Object Pool - Proyectiles del jugador.
+Dirty Flag - Guardado de progreso de los 3 niveles.
+
+Observer - Sonidos (observadores) y Nivel (sujeto).
+Flyweight - Sprites del escenario.
+Prototype - Clase para clonar enemigos.
+Command - Reconfigurar controles (si se hace).

@@ -1,87 +1,85 @@
 using Raylib_cs;
-using System.Numerics;
 
-public class Enemy: Character
+// Subclass Sandbox: las subclases combinan operaciones, que ahora delegan
+// los cálculos físicos y visuales en los componentes.
+public abstract class Enemy : Character
 {
-
-
-    // Constructor -> Inicializa el personaje
-    public Enemy(float x, float y): base(x,y,200.0f, 0.0f, 50, true, 50)
+    protected Enemy(float x, float y) : base(x, y, 200.0f, 0.0f, 50, true, 50)
     {
-        
+        EstablecerRenderComponent(new RectangleRenderComponent(
+            () => new Rectangle(fisicas.X, fisicas.Y, fisicas.Size, fisicas.Size),
+            () => Color.DarkBlue));
     }
 
+    public abstract void Update(float fixedTimeStep, List<Tile> groundTiles,
+        List<Tile> wallTiles, Player player);
 
-    public virtual void Update(float fixedTimeStep, List<Tile> groundTiles, List<Tile> wallTiles, Player player)
-    {
-        
-    }
-
-    protected void commonUpdate(float fixedTimeStep, List<Tile> groundTiles, List<Tile> wallTiles, Player player)
+    protected void commonUpdate(List<Tile> groundTiles, Player player)
     {
         base.Update();
+        if (!GetAlive()) return;
 
-        isGrounded = true;
-
-        foreach (Tile tile in groundTiles)
-        {
-            if (collisionWithTiles(tile))
-            {
-                isGrounded = true;
-            }
-        }
-
-        foreach (Tile tile in wallTiles)
-        {
-            if (collisionWithTiles(tile))
-            {
-                horizontalSpeed = -horizontalSpeed;
-            }
-        }
+        fisicas.ComprobarApoyo(groundTiles);
 
         if (collisionWithPlayer(player))
         {
-            if (posX > player.GetX()) player.RecibirDanho(-1, 5);
-            else player.RecibirDanho(1, 5);
+            int direccion = fisicas.X > player.GetX() ? -1 : 1;
+            player.RecibirDanho(direccion, 5);
         }
     }
 
-    // Render() -> Dibuja al jugador
-    public void Render()
+    // Se conserva el contrato protegido del sandbox.
+    protected bool EstaEnSuelo() => fisicas.IsGrounded;
+
+    protected void EstablecerVelocidad(float velocidadX, float velocidadY)
     {
-        // Dibuja al personaje como un cuadrado azul
-        Raylib.DrawRectangle(
-            (int)posX,
-            (int)posY,
-            characterSize,
-            characterSize,
-            Color.DarkBlue
-        );
+        fisicas.EstablecerVelocidad(velocidadX, velocidadY);
     }
 
-    public bool collisionWithPlayer(Player jugador)
+    protected void MoverHorizontalmente(float fixedTimeStep, List<Tile> wallTiles)
     {
-            bool horizontalCollision =
-                jugador.GetX() + jugador.GetSize() > posX &&
-                jugador.GetX() < posX + characterSize;
-
-            bool verticalCollision =
-                jugador.GetY() + jugador.GetSize() > posY &&
-                jugador.GetY() < posY + characterSize;
-
-            return horizontalCollision && verticalCollision;
+        fisicas.MoverHorizontalmenteConRebote(fixedTimeStep, wallTiles, GameLoop.WorldWidth);
     }
 
-    public bool collisionWithTiles(Tile tile)
+    protected void MoverVerticalmente(float fixedTimeStep)
     {
-        bool horizontalCollision =
-            tile.GetX() + tile.GetSize() > posX &&
-            tile.GetX() < posX + characterSize;
+        fisicas.MoverVerticalmente(fixedTimeStep);
+    }
 
-        bool verticalCollision =
-            tile.GetY() + tile.GetSize() > posY &&
-            tile.GetY() < posY + characterSize;
+    protected void MoverVerticalmente(float fixedTimeStep, List<Tile> groundTiles)
+    {
+        fisicas.MoverVerticalmente(fixedTimeStep, groundTiles);
+    }
 
-        return horizontalCollision && verticalCollision;
+    protected void AplicarGravedad(float fixedTimeStep)
+    {
+        fisicas.AplicarGravedad(fixedTimeStep);
+    }
+
+    protected void Saltar(float impulso)
+    {
+        fisicas.Saltar(impulso);
+    }
+
+    // Crear y disparar un ataque sigue siendo comportamiento del enemigo.
+    protected void Disparar(EscenaNivel nivel, float velocidadX, float velocidadY)
+    {
+        float origenX = velocidadX < 0.0f
+            ? fisicas.X - (fisicas.Size - 30)
+            : fisicas.X + fisicas.Size;
+
+        nivel.IntentarDisparar(origenX, fisicas.Y, velocidadX, velocidadY, false);
+    }
+
+    protected bool collisionWithPlayer(Player jugador)
+    {
+        return fisicas.IntersecaRectangulo(jugador.GetX(), jugador.GetY(),
+            jugador.GetSize(), jugador.GetSize());
+    }
+
+    protected bool collisionWithTiles(Tile tile)
+    {
+        return fisicas.IntersecaRectangulo(tile.GetX(), tile.GetY(),
+            tile.GetSize(), tile.GetSize());
     }
 }

@@ -1,41 +1,21 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-public class BasicEnemy:Enemy
+// Enemigo terrestre: combina movimiento horizontal, gravedad y aterrizaje.
+public class BasicEnemy : Enemy
 {
-    float moveSpeed;
     public BasicEnemy(float x, float y, float sX) : base(x, y)
     {
-        horizontalSpeed = sX;
-        moveSpeed = sX;
-        verticalSpeed = 0.0f;
+        EstablecerVelocidad(sX, 0.0f);
     }
 
-    public override void Update(float fixedTimeStep, List<Tile> groundTiles, List<Tile> wallTiles, Player player)
+    public override void Update(float fixedTimeStep, List<Tile> groundTiles,
+        List<Tile> wallTiles, Player player)
     {
-        commonUpdate(fixedTimeStep, groundTiles, wallTiles, player);
+        commonUpdate(groundTiles, player);
+        if (!GetAlive()) return;
 
-        if (!isGrounded)
-        {
-            horizontalSpeed = 0;
-            verticalSpeed = gravity;
-        }
+        if (EstaEnSuelo())
+            MoverHorizontalmente(fixedTimeStep, wallTiles);
 
-        else if (isGrounded)
-        {
-            if (horizontalSpeed <= 0)
-            {
-                horizontalSpeed = moveSpeed;
-            }
-            else
-            {
-                horizontalSpeed = -moveSpeed;
-            }
-            verticalSpeed = 0;
-        }
-
-        posX += horizontalSpeed * fixedTimeStep;
-        posY += verticalSpeed * fixedTimeStep;
+        AplicarGravedad(fixedTimeStep);
+        MoverVerticalmente(fixedTimeStep, groundTiles);
     }
 }

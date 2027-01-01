@@ -1,7 +1,7 @@
 using Raylib_cs;
 
 // Plataforma estática que el jugador utiliza como superficie de apoyo.
-public class Platform
+public class Platform : GameObject
 {
     private float x;
     private float y;
@@ -17,12 +17,9 @@ public class Platform
         this.y = y;
         this.width = width;
         this.height = height;
-    }
-
-    // Dibuja la plataforma en coordenadas del mundo.
-    public void Render()
-    {
-        Raylib.DrawRectangle((int)x, (int)y, (int)width, (int)height, Color.Green);
+        EstablecerRenderComponent(new RectangleRenderComponent(
+            () => new Rectangle(this.x, this.y, this.width, this.height),
+            () => Color.Green));
     }
 
     // Devuelve la posición horizontal de la plataforma

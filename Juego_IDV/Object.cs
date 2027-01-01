@@ -1,6 +1,6 @@
 using Raylib_cs;
 
-public class Object
+public class Object : GameObject
 {
     // Posición horizontal del jugador
     private float objectX;
@@ -28,6 +28,10 @@ public class Object
         player = jugador;
         visible = true;
         powerType = tipoPoder;  // 0 corazón, 1 espada, 2 boomerang, 3 pistola
+        EstablecerRenderComponent(new RectangleRenderComponent(
+            () => new Rectangle(objectX, objectY, ObjectSize, ObjectSize),
+            ObtenerColor,
+            () => visible && powerType >= 0 && powerType <= 3));
     }
 
     // Update() -> Actualiza el movimiento del personaje
@@ -39,51 +43,17 @@ public class Object
             player.obteinArm(powerType);
         }
     }
-    // Render() -> Dibuja al jugador
-    public void Render()
+    // Cada poder conserva su color original; el componente realiza el dibujo.
+    private Color ObtenerColor()
     {
-        if (visible)
+        return powerType switch
         {
-            switch (powerType)
-            {
-                case 0:
-                    Raylib.DrawRectangle(
-                        (int)objectX,
-                        (int)objectY,
-                        ObjectSize,
-                        ObjectSize,
-                        Color.Yellow
-                        );
-                    break;
-                case 1:
-                    Raylib.DrawRectangle(
-                        (int)objectX,
-                        (int)objectY,
-                        ObjectSize,
-                        ObjectSize,
-                        Color.Red
-                        );
-                    break;
-                case 2:
-                    Raylib.DrawRectangle(
-                        (int)objectX,
-                        (int)objectY,
-                        ObjectSize,
-                        ObjectSize,
-                        Color.Purple
-                        );
-                    break;
-                case 3:
-                    Raylib.DrawRectangle(
-                        (int)objectX,
-                        (int)objectY,
-                        ObjectSize,
-                        ObjectSize,
-                        Color.Orange
-                        );
-                    break;
-            }
-        }
+            0 => Color.Yellow,
+            1 => Color.Red,
+            2 => Color.Purple,
+            3 => Color.Orange,
+            _ => Color.White
+        };
     }
 
     public bool CheckCollision(Player player)

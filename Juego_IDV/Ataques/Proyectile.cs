@@ -1,4 +1,4 @@
-﻿using Raylib_cs;
+using Raylib_cs;
 using System;
 using System.Collections.Generic;
 using System.Numerics;
@@ -9,39 +9,67 @@ public class Proyectile: Attack
 
     // Aliado o enemigo
     private bool ally;
-    // Constructor -> Inicializa el proyectil
-    public Proyectile(float x, float y, float sX, float sY, bool tu): base(x, y, sX, sY)
+    // Cada instancia se construye una sola vez en la reserva.
+    internal Proyectile() : base(0, 0, 0, 0)
     {
         attackSize = 10;
         color = Color.White;
-        ally = tu;
+        active = false;
+    }
+
+    internal void Reactivar(float x, float y, float sX, float sY, bool aliado)
+    {
+        posX = x;
+        posY = y;
+        speedX = sX;
+        speedY = sY;
+        ally = aliado;
+        active = true;
+    }
+
+    internal void Desactivar()
+    {
+        active = false;
     }
 
     public override void Update(float fixedTimeStep, Player player, List<Enemy> enemies, List<Tile> tiles)
     {
+        if (!active) return;
+
         posX += speedX * fixedTimeStep;
         posY += speedY * fixedTimeStep;
 
-        if (collisionWithPlayer(player))
+        // Al salir del mundo o impactar, la plaza vuelve a estar disponible.
+        if (posX < -attackSize || posX > GameLoop.WorldWidth ||
+            posY < -attackSize || posY > GameLoop.WorldHeight)
+        {
+            Desactivar();
+            return;
+        }
+
+        if (player.GetAlive() && collisionWithPlayer(player))
         {
             player.RecibirDanho(1, 5);
+            Desactivar();
+            return;
         }
 
         foreach (Enemy c in enemies)
         {
-            if (collisionWithEnemy(c))
+            if (c.GetAlive() && collisionWithEnemy(c))
             {
-                Console.WriteLine("Colision hay");
                 c.lossLife(10);
-                active = false;
-            }     
+                Desactivar();
+                return;
+            }
         }
 
         foreach (Tile tile in tiles)
         {
             if (collisionTile(tile))
             {
-                active = false;
+                Desactivar();
+                return;
             }
         }
     }
@@ -55,7 +83,7 @@ public class Proyectile: Attack
                 character.GetX() < posX + attackSize;
 
             bool verticalCollision =
-                character.GetY() + character.GetSize() > posX &&
+                character.GetY() + character.GetSize() > posY &&
                 character.GetY() < posY + attackSize;
 
             return horizontalCollision && verticalCollision;

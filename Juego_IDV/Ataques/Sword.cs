@@ -1,4 +1,4 @@
-﻿using Raylib_cs;
+using Raylib_cs;
 using System;
 using System.Collections.Generic;
 using System.Numerics;
@@ -27,8 +27,9 @@ public class Sword:Attack
             return;
         }
 
-        posX += direction * personajes[0].GetSpeedX() * fixedTimeStep;
-        posY += direction * personajes[0].GetSpeedY() * fixedTimeStep;
+        // La espada sigue al jugador, incluso cuando no hay enemigos.
+        posX = player.GetX() + (direction < 0 ? -attackSize : player.GetSize());
+        posY = player.GetY();
         foreach (Enemy c in personajes)
         {
             if (collisionWithEnemy(c))

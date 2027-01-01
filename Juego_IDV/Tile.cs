@@ -1,9 +1,9 @@
-﻿using Raylib_cs;
+using Raylib_cs;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
-public class Tile
+public class Tile : GameObject
 {
     public float posX; 
     public float posY;
@@ -13,17 +13,9 @@ public class Tile
     {
         posX = x;
         posY = y;
-    }
-
-    public void Render()
-    {
-        Raylib.DrawRectangle(
-            (int)posX,
-            (int)posY,
-            size,
-            size,
-            Color.DarkGreen
-    );
+        EstablecerRenderComponent(new RectangleRenderComponent(
+            () => new Rectangle(posX, posY, size, size),
+            () => Color.DarkGreen));
     }
 
     public float GetX()
