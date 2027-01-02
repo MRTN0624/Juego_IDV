@@ -18,9 +18,9 @@ public class ShooterEnemy : Enemy
     }
 
     public override void Update(float fixedTimeStep, List<Tile> groundTiles,
-        List<Tile> wallTiles, Player player)
+        List<Tile> wallTiles)
     {
-        commonUpdate(groundTiles, player);
+        commonUpdate(groundTiles);
         if (!GetAlive()) return;
 
         timer += fixedTimeStep;

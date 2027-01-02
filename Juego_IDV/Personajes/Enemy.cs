@@ -12,19 +12,17 @@ public abstract class Enemy : Character
     }
 
     public abstract void Update(float fixedTimeStep, List<Tile> groundTiles,
-        List<Tile> wallTiles, Player player);
+        List<Tile> wallTiles);
 
-    protected void commonUpdate(List<Tile> groundTiles, Player player)
+    protected void commonUpdate(List<Tile> groundTiles)
     {
-        base.Update();
+        base.Update(groundTiles);
         if (!GetAlive()) return;
 
-        fisicas.ComprobarApoyo(groundTiles);
-
-        if (collisionWithPlayer(player))
+        if (collisionWithPlayer())
         {
-            int direccion = fisicas.X > player.GetX() ? -1 : 1;
-            player.RecibirDanho(direccion, 5);
+            int direccion = fisicas.X > Player.GetInstance().GetX() ? -1 : 1;
+            Player.GetInstance().RecibirDanho(direccion, 5);
         }
     }
 
@@ -41,14 +39,9 @@ public abstract class Enemy : Character
         fisicas.MoverHorizontalmenteConRebote(fixedTimeStep, wallTiles, GameLoop.WorldWidth);
     }
 
-    protected void MoverVerticalmente(float fixedTimeStep)
-    {
-        fisicas.MoverVerticalmente(fixedTimeStep);
-    }
-
     protected void MoverVerticalmente(float fixedTimeStep, List<Tile> groundTiles)
     {
-        fisicas.MoverVerticalmente(fixedTimeStep, groundTiles);
+        fisicas.MoverVerticalmenteAterrizaje(fixedTimeStep, groundTiles);
     }
 
     protected void AplicarGravedad(float fixedTimeStep)
@@ -71,10 +64,10 @@ public abstract class Enemy : Character
         nivel.IntentarDisparar(origenX, fisicas.Y, velocidadX, velocidadY, false);
     }
 
-    protected bool collisionWithPlayer(Player jugador)
+    protected bool collisionWithPlayer()
     {
-        return fisicas.IntersecaRectangulo(jugador.GetX(), jugador.GetY(),
-            jugador.GetSize(), jugador.GetSize());
+        return fisicas.IntersecaRectangulo(Player.GetInstance().GetX(), Player.GetInstance().GetY(),
+            Player.GetInstance().GetSize(), Player.GetInstance().GetSize());
     }
 
     protected bool collisionWithTiles(Tile tile)

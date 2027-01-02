@@ -33,7 +33,7 @@ public class Boomerang: Attack
         changed = false;
     }
 
-    public override void Update(float fixedTimeStep, Player player, List<Enemy> personajes, List<Tile> tiles)
+    public override void Update(float fixedTimeStep, List<Enemy> personajes, List<Tile> tiles)
     {
         if (direction)
         {
@@ -42,7 +42,7 @@ public class Boomerang: Attack
                 speedX = -speedX;
                 changed = true;
             }
-            else if (posX <= player.GetX() + player.GetSize() + 20 && changed)
+            else if (posX <= Player.GetInstance().GetX() + Player.GetInstance().GetSize() + 20 && changed)
             {
                 active = false;
             }
@@ -54,7 +54,7 @@ public class Boomerang: Attack
                 speedX = -speedX;
                 changed = true;
             }
-            else if (posX >= player.GetX() - player.GetSize() && changed)
+            else if (posX >= Player.GetInstance().GetX() - Player.GetInstance().GetSize() && changed)
             {
                 active = false;
             }

@@ -96,12 +96,11 @@ public class EscenaNivel : IEstadoEscena
             return;
         }
 
-        // Update Method: el jugador encapsula su movimiento y colisiones.
-        Player.GetInstance().Update((float)fixedTimeStep, level.GetPlatforms());
+        // Update Method: el jugador encapsula su movimiento y colisiones.   
 
         foreach (Enemy enemy in enemies)
         {
-            if (enemy.GetAlive()) enemy.Update((float)fixedTimeStep, level.GetGroundTiles(), level.GetWallTiles(), Player.GetInstance());
+            if (enemy.GetAlive()) enemy.Update((float)fixedTimeStep, level.GetGroundTiles(), level.GetWallTiles());
         }
 
         // Actualiza la visibilidad de los objetos
@@ -118,7 +117,7 @@ public class EscenaNivel : IEstadoEscena
             if (ataque.GetActive())
             {
                 tilesAtaques ??= level.GetAllTiles();
-                ataque.Update((float)fixedTimeStep, Player.GetInstance(), enemies, tilesAtaques);
+                ataque.Update((float)fixedTimeStep, enemies, tilesAtaques);
             }
         }
 
@@ -126,7 +125,7 @@ public class EscenaNivel : IEstadoEscena
         if (poolProyectiles.Activos > 0)
         {
             tilesAtaques ??= level.GetAllTiles();
-            poolProyectiles.Update((float)fixedTimeStep, Player.GetInstance(), enemies, tilesAtaques);
+            poolProyectiles.Update((float)fixedTimeStep, enemies, tilesAtaques);
         }
 
         UpdateCamera();

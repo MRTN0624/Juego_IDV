@@ -45,11 +45,11 @@ public sealed class ProyectilePool
         return false;
     }
 
-    public void Update(float fixedTimeStep, Player jugador, List<Enemy> enemigos, List<Tile> tiles)
+    public void Update(float fixedTimeStep, List<Enemy> enemigos, List<Tile> tiles)
     {
         foreach (Proyectile proyectil in proyectiles)
             if (proyectil.GetActive())
-                proyectil.Update(fixedTimeStep, jugador, enemigos, tiles);
+                proyectil.Update(fixedTimeStep, enemigos, tiles);
     }
 
     public void Render()

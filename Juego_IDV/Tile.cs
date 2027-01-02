@@ -5,10 +5,10 @@ using System.Text;
 
 public class Tile : GameObject
 {
-    public float posX; 
-    public float posY;
+    private float posX; 
+    private float posY;
 
-    private const int size = 50;
+    public const int size = 50;
     public Tile(int x, int y)
     {
         posX = x;

@@ -38,7 +38,7 @@ public class Attack : GameObject
         return posY;
     }
 
-    public virtual void Update(float fixedTimeStep, Player player, List<Enemy> personajes, List<Tile> tiles)
+    public virtual void Update(float fixedTimeStep, List<Enemy> personajes, List<Tile> tiles)
     {
 
     }

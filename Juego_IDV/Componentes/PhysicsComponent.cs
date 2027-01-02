@@ -59,10 +59,60 @@ public sealed class PhysicsComponent
     }
 
     // Movimiento dirigido del jugador: el límite no invierte su dirección.
-    public void MoverHorizontalmente(float fixedTimeStep, int direccion, float anchoMundo)
+    public void MoverHorizontalmente(
+        float fixedTimeStep,
+        int direccion,
+        List<Tile> wallTiles,
+        float anchoMundo)
     {
-        X = Math.Clamp(X + direccion * HorizontalSpeed * fixedTimeStep,
-            0.0f, Math.Max(0.0f, anchoMundo - Size));
+        float destino = X + direccion * HorizontalSpeed * fixedTimeStep;
+
+        // Evitar salir de los límites del mundo.
+        destino = Math.Clamp(destino, 0.0f, anchoMundo - Size);
+
+        foreach (Tile tile in wallTiles)
+        {
+            float paredIzquierda = tile.GetX();
+            float paredDerecha = tile.GetX() + tile.GetSize();
+
+            // Comprobar que el jugador está a la altura de la pared.
+            bool solapaVerticalmente =
+                Y + Size > tile.GetY() &&
+                Y < tile.GetY() + tile.GetSize();
+
+            if (!solapaVerticalmente)
+                continue;
+
+            // Movimiento hacia la derecha.
+            if (direccion > 0 &&
+                X + Size <= paredIzquierda &&
+                destino + Size >= paredIzquierda)
+            {
+                destino = paredIzquierda - Size;
+            }
+
+            // Movimiento hacia la izquierda.
+            else if (direccion < 0 &&
+                     X >= paredDerecha &&
+                     destino <= paredDerecha)
+            {
+                destino = paredDerecha;
+            }
+
+            // Evitar permanecer dentro de una pared.
+            else if (destino < paredDerecha &&
+                     destino + Size > paredIzquierda &&
+                     Y + Size > tile.GetY() &&
+                     Y < tile.GetY() + tile.GetSize())
+            {
+                if (direccion > 0)
+                    destino = paredIzquierda - Size;
+                else if (direccion < 0)
+                    destino = paredDerecha;
+            }
+        }
+
+        X = Math.Clamp(destino, 0.0f, anchoMundo - Size);
     }
 
     // Movimiento autónomo de enemigos: rebota en paredes y límites horizontales.
@@ -117,14 +167,100 @@ public sealed class PhysicsComponent
     }
 
     // Vuelo libre sin colisiones verticales (igual que antes de Component).
-    public void MoverVerticalmente(float fixedTimeStep)
+
+    public void MoverVerticalmente(
+        float fixedTimeStep,
+        List<Tile> groundTiles)
     {
-        Y += VerticalSpeed * fixedTimeStep;
-        IsGrounded = false;
+        float previousY = Y;
+        float destinoY = Y + VerticalSpeed * fixedTimeStep;
+
+        float mejorSuperficie = VerticalSpeed >= 0
+            ? float.PositiveInfinity
+            : float.NegativeInfinity;
+
+        bool colision = false;
+
+        foreach (Tile tile in groundTiles)
+        {
+            float tileX = tile.GetX();
+            float tileY = tile.GetY();
+            float tileSize = tile.GetSize();
+
+            // Comprobar colisión horizontal.
+            bool horizontal =
+                X + Size > tileX &&
+                X < tileX + tileSize;
+
+            if (!horizontal)
+                continue;
+
+            if (VerticalSpeed >= 0)
+            {
+                // Caída sobre el tile.
+                bool cruzando =
+                    previousY + Size <= tileY &&
+                    destinoY + Size >= tileY;
+
+                // También contempla pequeños solapamientos.
+                bool solapando =
+                    previousY + Size > tileY &&
+                    previousY < tileY + tileSize;
+
+                if ((cruzando || solapando) &&
+                    tileY < mejorSuperficie)
+                {
+                    mejorSuperficie = tileY;
+                    colision = true;
+                }
+            }
+            else
+            {
+                // Golpe contra la parte inferior del tile.
+                float parteInferior = tileY + tileSize;
+
+                bool cruzando =
+                    previousY >= parteInferior &&
+                    destinoY <= parteInferior;
+
+                bool solapando =
+                    previousY < parteInferior &&
+                    previousY + Size > tileY;
+
+                if ((cruzando || solapando) &&
+                    parteInferior > mejorSuperficie)
+                {
+                    mejorSuperficie = parteInferior;
+                    colision = true;
+                }
+            }
+        }
+
+        if (colision)
+        {
+            if (VerticalSpeed >= 0)
+            {
+                Y = mejorSuperficie - Size;
+                IsGrounded = true;
+            }
+            else
+            {
+                Y = mejorSuperficie;
+                IsGrounded = false;
+            }
+
+            VerticalSpeed = 0;
+        }
+        else
+        {
+            Y = destinoY;
+            IsGrounded = false;
+        }
     }
 
+
     // Aterrizaje de los enemigos en los tiles de suelo.
-    public void MoverVerticalmente(float fixedTimeStep, List<Tile> groundTiles)
+    public void MoverVerticalmenteAterrizaje(float fixedTimeStep, List<Tile> groundTiles)
     {
         float destino = Y + VerticalSpeed * fixedTimeStep;
         float superficie = float.PositiveInfinity;

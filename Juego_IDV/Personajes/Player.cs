@@ -189,9 +189,9 @@ public class Player: Character
     }
 
     // Update() -> Actualiza el movimiento del personaje
-    public void Update(float fixedTimeStep, List<Platform> platforms)
+    public void Update(float fixedTimeStep, List<Platform> platforms, List<Tile> groundTiles, List<Tile> wallTiles)
     {
-        base.Update();
+        base.Update(groundTiles);
         if (!alive) return;
 
         if (!playable)
@@ -208,9 +208,11 @@ public class Player: Character
         else timer = 0;
 
         if ((moveDirection == 1 || moveDirection == -1) && playable)
-            fisicas.EstablecerVelocidadHorizontal(200.0f);
+        {
+            foreach (Tile wall in wallTiles) if (!CollisionWithWallTiles(wall)) fisicas.EstablecerVelocidadHorizontal(200.0f);
+        }
 
-        fisicas.MoverHorizontalmente(fixedTimeStep, moveDirection, GameLoop.WorldWidth);
+        fisicas.MoverHorizontalmente(fixedTimeStep, moveDirection, wallTiles, GameLoop.WorldWidth);
 
         if (moveDirection == 0 && playable)
             fisicas.EstablecerVelocidadHorizontal(0.0f);
@@ -221,7 +223,7 @@ public class Player: Character
         jumpRequested = false;
 
         fisicas.AplicarGravedad(fixedTimeStep);
-        fisicas.MoverVerticalmente(fixedTimeStep, platforms, GroundY);
+        fisicas.MoverVerticalmente(fixedTimeStep, groundTiles);
 
         // Los estados reciben la posición y el apoyo ya actualizados.
         contextoJugador.Update(this, fixedTimeStep);
@@ -291,5 +293,11 @@ public class Player: Character
     {
         moveDirection = 0;
         jumpRequested = false;
+    }
+
+    public bool CollisionWithWallTiles(Tile tile)
+    {
+        return fisicas.IntersecaRectangulo(tile.GetX(), tile.GetY(),
+            tile.GetSize(), tile.GetSize());
     }
 }

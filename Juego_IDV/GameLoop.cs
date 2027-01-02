@@ -100,7 +100,7 @@ public class GameLoop
     }
 
     // Init() -> Inicializa la ventana del videojuego
-    private void Init()
+    public void Init()
     {
         // Permite cambiar el tamaño de la ventana
         Raylib.SetConfigFlags(ConfigFlags.ResizableWindow);
@@ -116,7 +116,6 @@ public class GameLoop
 
         // Establece una frecuencia objetivo de 60 fotogramas por segundo
         Raylib.SetTargetFPS(60);
-
     }
 
     // Delega la lectura de entradas en el contexto

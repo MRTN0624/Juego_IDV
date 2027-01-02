@@ -32,7 +32,7 @@ public class Proyectile: Attack
         active = false;
     }
 
-    public override void Update(float fixedTimeStep, Player player, List<Enemy> enemies, List<Tile> tiles)
+    public override void Update(float fixedTimeStep, List<Enemy> enemies, List<Tile> tiles)
     {
         if (!active) return;
 
@@ -47,9 +47,9 @@ public class Proyectile: Attack
             return;
         }
 
-        if (player.GetAlive() && collisionWithPlayer(player))
+        if (Player.GetInstance().GetAlive() && collisionWithPlayer(Player.GetInstance()))
         {
-            player.RecibirDanho(1, 5);
+            Player.GetInstance().RecibirDanho(1, 5);
             Desactivar();
             return;
         }

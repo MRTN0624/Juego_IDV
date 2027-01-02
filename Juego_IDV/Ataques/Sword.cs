@@ -17,7 +17,7 @@ public class Sword:Attack
         direction = (int)sX;
     }
 
-    public override void Update(float fixedTimeStep, Player player, List<Enemy> personajes, List<Tile> tiles)
+    public override void Update(float fixedTimeStep, List<Enemy> personajes, List<Tile> tiles)
     {
         timer += fixedTimeStep;
 
@@ -28,8 +28,8 @@ public class Sword:Attack
         }
 
         // La espada sigue al jugador, incluso cuando no hay enemigos.
-        posX = player.GetX() + (direction < 0 ? -attackSize : player.GetSize());
-        posY = player.GetY();
+        posX = Player.GetInstance().GetX() + (direction < 0 ? -attackSize : Player.GetInstance().GetSize());
+        posY = Player.GetInstance().GetY();
         foreach (Enemy c in personajes)
         {
             if (collisionWithEnemy(c))

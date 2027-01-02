@@ -13,10 +13,12 @@ public class Character : GameObject
         alive = true;
     }
 
-    protected void Update()
+    protected void Update(List<Tile> groundTiles)
     {
         if (life <= 0)
             alive = false;
+
+        fisicas.ComprobarApoyo(groundTiles);
     }
 
     public float GetX() => fisicas.X;
